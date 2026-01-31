@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="HEAL - The premier medical education platform. Master medicine with AI-powered learning, flashcards, and comprehensive study tools.">
+  <meta name="keywords"
+    content="medical education, medical school, USMLE, flashcards, spaced repetition, medical learning">
+  <meta name="author" content="HEAL">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HEAL - Master Medicine with AI-Powered Learning">
+  <meta property="og:description"
+    content="The premier medical education platform with AI-powered learning, flashcards, and comprehensive study tools.">
+  <meta property="og:image" content="assets/images/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/heal_logo.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/spectacular.css">
+
+  <title>HEAL - Master Medicine with AI-Powered Learning</title>
+</head>
+
+<body>
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Aurora Background -->
+  <div class="aurora-container">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="logo-icon-wrapper">
+          <div class="logo-icon">
+            <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="navbar-brain-logo">
+          </div>
+          <div class="logo-ring"></div>
+          <div class="logo-ring logo-ring-2"></div>
+        </div>
+        <span class="brand-text">HEAL</span>
+      </a>
+
+      <div class="navbar-menu" id="navbarMenu">
+        <ul class="navbar-links">
+          <li><a href="index.html" class="active nav-link-animated">Home</a></li>
+          <li><a href="features.html" class="nav-link-animated">Features</a></li>
+          <li><a href="pricing.html" class="nav-link-animated">Pricing</a></li>
+          <li><a href="about.html" class="nav-link-animated">About</a></li>
+          <li><a href="contact.html" class="nav-link-animated">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-glow magnetic-btn">
+            <span class="btn-text">Get Started</span>
+            <span class="btn-shine"></span>
+          </a>
+        </div>
+      </div>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- 3D DNA Double Helix Animation -->
+    <div class="dna-helix-3d">
+      <div class="dna-helix-wrapper">
+        <div class="dna-strand-left"></div>
+        <div class="dna-strand-right"></div>
+        <div class="dna-rungs">
+          <div class="dna-rung" style="--i: 0"></div>
+          <div class="dna-rung" style="--i: 1"></div>
+          <div class="dna-rung" style="--i: 2"></div>
+          <div class="dna-rung" style="--i: 3"></div>
+          <div class="dna-rung" style="--i: 4"></div>
+          <div class="dna-rung" style="--i: 5"></div>
+          <div class="dna-rung" style="--i: 6"></div>
+          <div class="dna-rung" style="--i: 7"></div>
+          <div class="dna-rung" style="--i: 8"></div>
+          <div class="dna-rung" style="--i: 9"></div>
+          <div class="dna-rung" style="--i: 10"></div>
+          <div class="dna-rung" style="--i: 11"></div>
+          <div class="dna-rung" style="--i: 12"></div>
+          <div class="dna-rung" style="--i: 13"></div>
+          <div class="dna-rung" style="--i: 14"></div>
+          <div class="dna-rung" style="--i: 15"></div>
+          <div class="dna-rung" style="--i: 16"></div>
+          <div class="dna-rung" style="--i: 17"></div>
+          <div class="dna-rung" style="--i: 18"></div>
+          <div class="dna-rung" style="--i: 19"></div>
+        </div>
+        <div class="dna-particles">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Morphing Shapes -->
+    <div class="morphing-shapes">
+      <div class="morph-shape morph-1"></div>
+      <div class="morph-shape morph-2"></div>
+      <div class="morph-shape morph-3"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content" data-animate="fade-in-up">
+        <!-- Animated Badge -->
+
+        <!-- Animated Title -->
+        <h1 class="hero-title">
+          <span class="title-line title-line-1">
+            <span class="word-reveal">Heal</span>
+            <span class="word-reveal">Your</span>
+          </span>
+          <span class="title-line title-line-2">
+            <span class="word-reveal">
+              <span class="text-gradient-animated">Learning Curve.</span>
+            </span>
+          </span>
+        </h1>
+
+        <!-- Description with Typewriter Effect -->
+        <p class="hero-description hero-description-large">
+          <span class="typewriter-container">
+            <span class="typewriter-text"
+              data-text="Overcome information overload. Diagnose your gaps, prescribe your path, and reach mastery with surgical precision.">Overcome
+              information overload. Diagnose your gaps, prescribe your path, and reach mastery with surgical
+              precision.</span>
+          </span>
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta">
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-lg btn-glow magnetic-btn">
+            <span class="btn-content">
+              <span class="btn-text">Start Learning</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+            <span class="btn-shine"></span>
+            <span class="btn-ripple"></span>
+          </a>
+          <a href="http://localhost:3000/login" class="btn btn-secondary btn-lg btn-glass magnetic-btn">
+            <span class="btn-content">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span class="btn-text">Watch Demo</span>
+            </span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-visual" data-animate="fade-in-right">
+        <div class="hero-visual-wrapper">
+          <!-- Minimalist HUD Elements (New Design) -->
+          <!-- Circular HUD Elements -->
+          <div class="hud-node node-1">
+            <div class="hud-marker"></div>
+            <div class="hud-text">Study Planner</div>
+          </div>
+          <div class="hud-node node-2">
+            <div class="hud-marker"></div>
+            <div class="hud-text">Courses</div>
+          </div>
+          <div class="hud-node node-3">
+            <div class="hud-marker"></div>
+            <div class="hud-text">Series</div>
+          </div>
+          <div class="hud-node node-4">
+            <div class="hud-marker"></div>
+            <div class="hud-text">Exams</div>
+          </div>
+          <div class="hud-node node-5">
+            <div class="hud-marker"></div>
+            <div class="hud-text">Mindmaps</div>
+          </div>
+          <div class="hud-node node-6">
+            <div class="hud-marker"></div>
+            <div class="hud-text">Healer AI</div>
+          </div>
+
+          <div class="scanner-sweep"></div>
+
+          <!-- Main Visual Element - 3D Rotating Brain Logo -->
+          <div class="hero-main-visual">
+            <div class="visual-core">
+              <div class="brain-logo-3d">
+                <div class="brain-logo-container">
+                  <img src="assets/images/brain_logo_with_background.svg" alt="HEAL - AI-Powered Mastery"
+                    class="core-logo">
+                  <div class="brain-glow"></div>
+                  <div class="logo-aura"></div>
+                </div>
+              </div>
+              <div class="core-pulse"></div>
+            </div>
+          </div>
+
+          <!-- ECG Line Animation -->
+          <div class="ecg-animation">
+            <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ecgGradientHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4ade80" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#4ade80" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#4ade80" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path class="ecg-trace-bg"
+                d="M0,30 L80,30 L100,10 L120,50 L140,30 L200,30 L220,5 L240,55 L260,30 L320,30 L340,20 L360,40 L380,30 L400,30"
+                fill="none" stroke="#064e3b" stroke-width="2" />
+              <path class="ecg-pulse-line"
+                d="M0,30 L80,30 L100,10 L120,50 L140,30 L200,30 L220,5 L240,55 L260,30 L320,30 L340,20 L360,40 L380,30 L400,30"
+                fill="none" stroke="url(#ecgGradientHero)" stroke-width="3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- Features Section -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <span class="section-label glass-pill">Features</span>
+        <h2>Everything You Need to <span class="text-gradient-animated">Excel</span></h2>
+        <p>Powerful tools designed specifically for medical students, backed by cognitive science and enhanced by
+          artificial intelligence.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- 1. Smart Flashcards -->
+        <div class="feature-card-3d" data-animate="fade-in-up" data-tilt>
+          <div class="card-inner glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M7 15h0M2 9h20" />
+              </svg>
+            </div>
+            <h3 class="card-title">Smart Flashcards</h3>
+            <p class="card-description">Master any topic with our spaced repetition system that adapts to your learning
+              pace.</p>
+          </div>
+        </div>
+
+        <!-- 2. AI-Powered Tutor -->
+        <div class="feature-card-3d" data-animate="fade-in-up" style="animation-delay: 0.1s;" data-tilt>
+          <div class="card-inner glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+                <path d="M12 2a10 10 0 0 1 10 10" />
+                <circle cx="12" cy="12" r="6" />
+              </svg>
+            </div>
+            <h3 class="card-title">AI-Powered Tutor</h3>
+            <p class="card-description">Get instant answers and personalized explanations from your 24/7 medical study
+              companion.</p>
+          </div>
+        </div>
+
+        <!-- 3. Comprehensive Content -->
+        <div class="feature-card-3d" data-animate="fade-in-up" style="animation-delay: 0.2s;" data-tilt>
+          <div class="card-inner glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <h3 class="card-title">Comprehensive Content</h3>
+            <p class="card-description">Access thousand of high-yield articles, diagrams, and videos across all
+              specialties.</p>
+          </div>
+        </div>
+
+        <!-- 4. Progress Analytics -->
+        <div class="feature-card-3d" data-animate="fade-in-up" style="animation-delay: 0.3s;" data-tilt>
+          <div class="card-inner glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+            <h3 class="card-title">Progress Analytics</h3>
+            <p class="card-description">Track your performance, identify weak spots, and see how you stack up against
+              peers.</p>
+          </div>
+        </div>
+
+        <!-- 5. Practice Exams -->
+        <div class="feature-card-3d" data-animate="fade-in-up" style="animation-delay: 0.4s;" data-tilt>
+          <div class="card-inner glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <h3 class="card-title">Practice Exams</h3>
+            <p class="card-description">Simulate test day with board-style questions and realistic time controls.</p>
+          </div>
+        </div>
+
+        <!-- 6. Study Groups -->
+        <div class="feature-card-3d" data-animate="fade-in-up" style="animation-delay: 0.5s;" data-tilt>
+          <div class="card-inner glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="card-title">Study Groups</h3>
+            <p class="card-description">Collaborate with peers, share resources, and succeed together in study groups.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <span class="section-label glass-pill">Process</span>
+        <h2>How <span class="text-gradient-animated">HEAL</span> Works</h2>
+        <p>Get started in minutes and transform your medical education journey with our proven learning methodology.</p>
+      </div>
+
+      <div class="steps-timeline">
+        <div class="timeline-line">
+          <div class="timeline-progress" id="timelineProgress"></div>
+        </div>
+
+        <div class="step-item" data-animate="fade-in-up">
+          <div class="step-marker">
+            <span class="step-number">1</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content glass-card">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="20" y1="8" x2="20" y2="14" />
+                <line x1="23" y1="11" x2="17" y2="11" />
+              </svg>
+            </div>
+            <h3 class="step-title">Create Your Account</h3>
+            <p class="step-description">Sign up for free and tell us about your medical education goals. We'll
+              personalize your experience.</p>
+          </div>
+        </div>
+
+        <div class="step-item" data-animate="fade-in-up" style="animation-delay: 0.15s;">
+          <div class="step-marker">
+            <span class="step-number">2</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content glass-card">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3 class="step-title">Choose Your Path</h3>
+            <p class="step-description">Select your specialty focus, year of study, and preferred learning style. Our AI
+              adapts to you.</p>
+          </div>
+        </div>
+
+        <div class="step-item" data-animate="fade-in-up" style="animation-delay: 0.3s;">
+          <div class="step-marker">
+            <span class="step-number">3</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content glass-card">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <h3 class="step-title">Study Smart</h3>
+            <p class="step-description">Learn with flashcards, take practice exams, and get AI assistance. Track
+              progress as you master content.</p>
+          </div>
+        </div>
+
+        <div class="step-item" data-animate="fade-in-up" style="animation-delay: 0.45s;">
+          <div class="step-marker">
+            <span class="step-number">4</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content glass-card">
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h3 class="step-title">Achieve Your Goals</h3>
+            <p class="step-description">Pass your exams with confidence. Join thousands of successful medical
+              professionals who started here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <span class="section-label glass-pill">Testimonials</span>
+        <h2>Loved by <span class="text-gradient-animated">Medical Students</span></h2>
+        <p>Join thousands of students who have transformed their medical education with HEAL.</p>
+      </div>
+
+      <div class="testimonials-carousel">
+        <div class="testimonial-card glass-card" data-animate="fade-in-up" data-tilt>
+          <div class="card-glow"></div>
+          <div class="quote-mark">"</div>
+          <p class="testimonial-content">HEAL's flashcard system completely changed how I study. The spaced repetition
+            actually works - I retained so much more for my Step 1 exam.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <span>SA</span>
+              <div class="avatar-ring"></div>
+            </div>
+            <div class="testimonial-info">
+              <div class="testimonial-name">Sarah Ahmed</div>
+              <div class="testimonial-role">MD Candidate, Johns Hopkins</div>
+            </div>
+            <div class="testimonial-rating">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.1s;" data-tilt>
+          <div class="card-glow"></div>
+          <div class="quote-mark">"</div>
+          <p class="testimonial-content">The AI tutor is like having a brilliant study partner available 24/7. It
+            explains complex concepts in ways that actually make sense.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar avatar-blue">
+              <span>MK</span>
+              <div class="avatar-ring"></div>
+            </div>
+            <div class="testimonial-info">
+              <div class="testimonial-name">Michael Kim</div>
+              <div class="testimonial-role">3rd Year Resident, UCLA</div>
+            </div>
+            <div class="testimonial-rating">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.2s;" data-tilt>
+          <div class="card-glow"></div>
+          <div class="quote-mark">"</div>
+          <p class="testimonial-content">From first year to residency, HEAL has been my constant companion. The progress
+            tracking helped me identify weak spots I didn't even know I had.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar avatar-purple">
+              <span>EP</span>
+              <div class="avatar-ring"></div>
+            </div>
+            <div class="testimonial-info">
+              <div class="testimonial-name">Elena Petrova</div>
+              <div class="testimonial-role">Internal Medicine, Mayo Clinic</div>
+            </div>
+            <div class="testimonial-rating">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <span class="section-label glass-pill">Pricing</span>
+        <h2>Simple, <span class="text-gradient-animated">Transparent</span> Pricing</h2>
+        <p>Choose the plan that fits your learning journey. All plans include a 7-day free trial.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card glass-card" data-animate="fade-in-up" data-tilt>
+          <div class="card-glow"></div>
+          <div class="pricing-header">
+            <div class="pricing-plan">Starter</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">Free</span>
+              <span class="pricing-period">forever</span>
+            </div>
+          </div>
+          <div class="pricing-features">
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>500 flashcards</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Basic spaced repetition</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Progress tracking</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Community access</span>
+            </div>
+          </div>
+          <a href="http://localhost:3000/login" class="btn btn-secondary btn-block magnetic-btn">
+            <span class="btn-text">Get Started</span>
+          </a>
+        </div>
+
+        <div class="pricing-card pricing-featured glass-card" data-animate="fade-in-up" style="animation-delay: 0.1s;"
+          data-tilt>
+          <div class="card-glow"></div>
+          <div class="featured-badge">Most Popular</div>
+          <div class="pricing-header">
+            <div class="pricing-plan">Pro</div>
+            <div class="pricing-price">
+              <span class="pricing-currency">$</span>
+              <span class="pricing-amount">19</span>
+              <span class="pricing-period">/month</span>
+            </div>
+          </div>
+          <div class="pricing-features">
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Unlimited flashcards</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>AI-powered tutor</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Advanced analytics</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Practice exams</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Priority support</span>
+            </div>
+          </div>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-block btn-glow magnetic-btn">
+            <span class="btn-text">Start Free Trial</span>
+            <span class="btn-shine"></span>
+          </a>
+        </div>
+
+        <div class="pricing-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.2s;" data-tilt>
+          <div class="card-glow"></div>
+          <div class="pricing-header">
+            <div class="pricing-plan">Institution</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">Custom</span>
+              <span class="pricing-period">pricing</span>
+            </div>
+          </div>
+          <div class="pricing-features">
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Everything in Pro</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Admin dashboard</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Custom integrations</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Dedicated support</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-secondary btn-block magnetic-btn">
+            <span class="btn-text">Contact Sales</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <span class="section-label glass-pill">FAQ</span>
+        <h2>Frequently Asked <span class="text-gradient-animated">Questions</span></h2>
+        <p>Got questions? We've got answers. If you can't find what you're looking for, reach out to our support team.
+        </p>
+      </div>
+
+      <div class="faq-container" data-animate="fade-in-up">
+        <div class="faq-item active glass-card">
+          <button class="faq-question">
+            <span>What is HEAL and how does it help medical students?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <div>
+              <p>HEAL is a comprehensive medical education platform that combines AI-powered tutoring, spaced repetition
+                flashcards, and practice exams to help medical students learn more efficiently. Our platform adapts to
+                your learning style and helps you retain information longer through scientifically-proven study
+                techniques.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>How does the spaced repetition system work?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <div>
+              <p>Our spaced repetition system uses the SM-2 algorithm to schedule your flashcard reviews at optimal
+                intervals. Cards you struggle with appear more frequently, while cards you know well are shown less
+                often. This scientific approach maximizes retention while minimizing study time.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>Can I create my own flashcard decks?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <div>
+              <p>Yes! You can create unlimited custom flashcard decks with Pro and Institution plans. Add text, images,
+                and even audio to your cards. You can also share decks with classmates or keep them private for your
+                personal study sessions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>Is there a free trial for paid plans?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <div>
+              <p>Absolutely! All paid plans come with a 7-day free trial. You get full access to all features during the
+                trial period. No credit card required to start - just sign up and begin learning.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>What medical topics and specialties are covered?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <div>
+              <p>HEAL covers all major medical specialties including Anatomy, Physiology, Biochemistry, Pharmacology,
+                Pathology, Microbiology, Internal Medicine, Surgery, Pediatrics, OB/GYN, Psychiatry, and many more. Our
+                content is continuously updated by medical professionals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta section">
+    <div class="cta-background">
+      <div class="cta-gradient"></div>
+      <div class="cta-particles"></div>
+    </div>
+    <div class="container">
+      <div class="cta-content" data-animate="fade-in-up">
+        <h2 class="cta-title">Ready to Transform Your <span class="text-gradient-animated">Medical Education</span>?
+        </h2>
+        <p class="cta-description">Join <span class="counter" data-target="50000">0</span>+ medical students who are
+          already learning smarter with HEAL.</p>
+        <div class="cta-buttons">
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-lg btn-glow magnetic-btn">
+            <span class="btn-content">
+              <span class="btn-text">Start Learning Free</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+            <span class="btn-shine"></span>
+          </a>
+          <a href="contact.html" class="btn btn-outline btn-lg magnetic-btn">
+            <span class="btn-text">Talk to Sales</span>
+          </a>
+        </div>
+        <div class="cta-trust">
+          <div class="trust-avatars">
+            <div class="trust-avatar">JH</div>
+            <div class="trust-avatar">SK</div>
+            <div class="trust-avatar">EP</div>
+            <div class="trust-avatar">+</div>
+          </div>
+          <span>Join 50,000+ students today</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand footer-brand-link">
+            <div class="logo-icon-wrapper">
+              <div class="logo-icon footer-logo-icon">
+                <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="footer-brain-logo">
+              </div>
+              <div class="logo-ring"></div>
+              <div class="logo-ring logo-ring-2"></div>
+            </div>
+            <span class="brand-text footer-brand-text">HEAL</span>
+          </a>
+          <p class="footer-tagline">The ultimate medical education platform for students who want to learn smarter, not
+            harder.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Flashcards</a></li>
+            <li><a href="#">Practice Exams</a></li>
+            <li><a href="#">AI Tutor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">API</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 HEAL. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="http://localhost:3000/privacy">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/spectacular.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Discover HEAL's powerful features - AI-powered tutoring, smart flashcards, practice exams, and comprehensive analytics for medical students.">
+  <meta name="keywords" content="medical education features, AI tutor, flashcards, spaced repetition, practice exams">
+  <meta name="author" content="HEAL">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/heal_logo.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/spectacular.css">
+
+  <title>Features - HEAL | AI-Powered Medical Education</title>
+</head>
+
+<body>
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Aurora Background -->
+  <div class="aurora-container">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="logo-icon-wrapper">
+          <div class="logo-icon">
+            <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="navbar-brain-logo">
+          </div>
+          <div class="logo-ring"></div>
+          <div class="logo-ring logo-ring-2"></div>
+        </div>
+        <span class="brand-text">HEAL</span>
+      </a>
+
+      <div class="navbar-menu" id="navbarMenu">
+        <ul class="navbar-links">
+          <li><a href="index.html" class="nav-link-animated">Home</a></li>
+          <li><a href="features.html" class="active nav-link-animated">Features</a></li>
+          <li><a href="pricing.html" class="nav-link-animated">Pricing</a></li>
+          <li><a href="about.html" class="nav-link-animated">About</a></li>
+          <li><a href="contact.html" class="nav-link-animated">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-glow magnetic-btn">
+            <span class="btn-text">Get Started</span>
+            <span class="btn-shine"></span>
+          </a>
+        </div>
+      </div>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Features Hero -->
+  <section class="features-hero" style="position: relative; overflow: hidden;">
+    <!-- 3D DNA Double Helix Animation -->
+    <div class="dna-helix-3d">
+      <div class="dna-helix-wrapper">
+        <div class="dna-strand-left"></div>
+        <div class="dna-strand-right"></div>
+        <div class="dna-rungs">
+          <div class="dna-rung" style="--i: 0"></div>
+          <div class="dna-rung" style="--i: 1"></div>
+          <div class="dna-rung" style="--i: 2"></div>
+          <div class="dna-rung" style="--i: 3"></div>
+          <div class="dna-rung" style="--i: 4"></div>
+          <div class="dna-rung" style="--i: 5"></div>
+          <div class="dna-rung" style="--i: 6"></div>
+          <div class="dna-rung" style="--i: 7"></div>
+          <div class="dna-rung" style="--i: 8"></div>
+          <div class="dna-rung" style="--i: 9"></div>
+          <div class="dna-rung" style="--i: 10"></div>
+          <div class="dna-rung" style="--i: 11"></div>
+          <div class="dna-rung" style="--i: 12"></div>
+          <div class="dna-rung" style="--i: 13"></div>
+          <div class="dna-rung" style="--i: 14"></div>
+          <div class="dna-rung" style="--i: 15"></div>
+          <div class="dna-rung" style="--i: 16"></div>
+          <div class="dna-rung" style="--i: 17"></div>
+          <div class="dna-rung" style="--i: 18"></div>
+          <div class="dna-rung" style="--i: 19"></div>
+        </div>
+        <div class="dna-particles">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <div class="hero-badge glass-card" style="margin: 0 auto 24px; display: inline-flex;">
+          <div class="badge-pulse"></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span class="badge-text">Powerful Features</span>
+        </div>
+        <h1>Tools Designed for <span class="text-gradient-animated">Medical Excellence</span></h1>
+        <p style="max-width: 600px; margin: 24px auto 0; font-size: 1.125rem; color: var(--color-text-secondary);">
+          Every feature in HEAL is built with one goal: helping you become the best medical professional you can be.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Planner -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">PLANNER</span></h3>
+          <p>Organize and optimize your medical study schedule with a high-performance interactive calendar.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Dynamic Views</strong>: Toggle between Day, Week, and Month views to visualize your study
+                load.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Study Plan Wizard</strong>: Step-by-step guidance to create a personalized study path
+                tailored to your exam dates.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Session Management</strong>: Easily create, edit, and track study sessions for specific
+                medical topics.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Overdue Task Tracking</strong>: Automatic notifications for tasks that need immediate
+                attention.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Courses -->
+  <section class="section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="features-detailed reverse" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">COURSES</span></h3>
+          <p>Access a comprehensive library of medical lessons and courses, covering all specialties.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Curated Curriculum</strong>: High-quality content aligned with official medical
+                programs.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Interactive Lessons</strong>: Rich media support including figures, tables, and detailed
+                medical schemas.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Specialty Organization</strong>: Easily navigate through different medical fields from
+                Cardiology to Pediatrics.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Progress Syncing</strong>: Keep track of which lessons you've completed and what's
+                next.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MindMaps -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">MINDMAPS</span></h3>
+          <p>Visualize complex medical concepts through an interactive knowledge constellation.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Concept Navigation</strong>: Visual path from study days to specific certifications and
+                objectives.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Interactive Canvas</strong>: Zoom and pan through a "star map" of medical knowledge.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Knowledge Mapping</strong>: Connect related topics to better understand the relationships
+                between different pathologies.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Visual Editor</strong>: Create and customize your own mind maps to synthesize your
+                learning.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Objective Series -->
+  <section class="section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="features-detailed reverse" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">OBJECTIVE SERIES</span></h3>
+          <p>Focused training sessions designed around specific medical learning objectives.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Goal-Oriented Study</strong>: Practice QCMs categorized by precise pedagogical
+                objectives.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Specialty Breakdown</strong>: Filter series by specialty to master one domain at a
+                time.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Mastery Tracking</strong>: Visual progress bars showing your completion rate for each
+                objective.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>High-Yield Content</strong>: Focus on the most important concepts for each medical
+                topic.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Certification Series -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">CERTIFICATION SERIES</span></h3>
+          <p>Prepare specifically for official certifications and qualifying exams.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>AI-Powered Questions</strong>: QCMs generated and aligned with the official national
+                curriculum.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Official Framework</strong>: Topics organized by "Jour 1" and "Jour 2" to mirror real exam
+                structures.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Exam Readiness</strong>: Targeted practice to ensure you're ready for the big day.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Detailed Explanations</strong>: Deep dive into why each answer is correct or
+                incorrect.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Adaptive Series -->
+  <section class="section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="features-detailed reverse" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">ADAPTIVE SERIES</span></h3>
+          <p>Personalized learning experience that evolves with your performance.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Smart Remediation</strong>: Specifically targets the areas where you've previously
+                struggled.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Performance-Based Logic</strong>: The difficulty and choice of questions adapt in
+                real-time.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Weakness Identification</strong>: Automatically identifies your gaps in knowledge.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Efficient Review</strong>: Spend more time on what you don't know and less on what you've
+                mastered.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Exams -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">EXAMS</span></h3>
+          <p>Full-scale mock exams to simulate the real testing environment.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Timed Sessions</strong>: Real-time counters to help you manage your pace during long
+                exams.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Full Curriculum Coverage</strong>: Comprehensive tests that span all required medical
+                specialties.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Post-Exam Review</strong>: Detailed analytics on your score and performance per
+                section.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Historical Data</strong>: Compare your performance across multiple mock exams to see your
+                growth.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. QBank -->
+  <section class="section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="features-detailed reverse" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">QBANK</span></h3>
+          <p>An extensive database of high-quality medical questions with advanced filtering.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Advanced Filtering</strong>: Filter by specialty, subject, year, study status, and exam
+                session.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Status Filtering</strong>: Re-practice "Incorrect" or "Marked" questions, or explore
+                "Unused" ones.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Massive Database</strong>: Access thousands of curated QCMs spanning years of medical
+                exams.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Custom Sessions</strong>: Generate custom tests based on your specific needs and time
+                availability.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Flashcard -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">FLASHCARD</span></h3>
+          <p>Master memorization through efficient spaced-repetition algorithms.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Spaced Repetition</strong>: Scientifically proven method to move knowledge into long-term
+                memory.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Mastery Thresholds</strong>: Cards graduate to "mastered" status after you've proven your
+                knowledge.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Adaptive Intervals</strong>: Intervals adjust based on whether you mark a card as "Again",
+                "Hard", or "Got It".</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Quick Review</strong>: Efficiently review hundreds of facts in a short amount of
+                time.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Notebook -->
+  <section class="section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="features-detailed reverse" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">NOTEBOOK</span></h3>
+          <p>Create and organize your own medical encyclopedia with smart note-taking.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Specialty Linking</strong>: Tag notes with medical specialties for easy
+                cross-referencing.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Smart Organization</strong>: Use colors, pins, and favorites to keep your most important
+                info accessible.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Rich Metadata</strong>: Track word counts, creation dates, and source references for every
+                note.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Fast Search</strong>: Instant full-text search across your entire notebook.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Playlist -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">PLAYLIST</span></h3>
+          <p>Your personalized collection of review materials curated for focused study.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Review Collection</strong>: Contains all the materials that need to be reviewed by the
+                user.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Resource Saving</strong>: A dedicated place to save courses, questions, or notes for later
+                review.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Custom Curation</strong>: Build multiple playlists for different study goals or upcoming
+                exams.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Quick Access</strong>: Transition from a playlist directly to a study session or
+                lesson.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Analytics -->
+  <section class="section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="features-detailed reverse" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">ANALYTICS</span></h3>
+          <p>Deep insights into your learning progress and exam performance.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Performance Overviews</strong>: Comprehensive charts showing your averages across all study
+                areas.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Topic-Wise Details</strong>: Breakdown of your strengths and weaknesses by medical
+                specialty.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Study Trends</strong>: Track your daily activity, study streaks, and time spent
+                learning.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Achievements</strong>: Visualize your milestones and accomplishments in your medical
+                journey.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Chatbot (Healer AI) -->
+  <section class="section">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="feature-video-placeholder">
+            <div class="video-play-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3><span class="text-gradient">CHATBOT (HEALER AI)</span></h3>
+          <p>Your 24/7 intelligent medical assistant for on-demand knowledge.</p>
+          <ul class="feature-list">
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Medical Queries</strong>: Ask questions about complex pathologies, treatments, or
+                diagnostics.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Quick Explanations</strong>: Get instant clarifications on medical concepts while
+                studying.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Context-Aware</strong>: Access the assistant from any page via the floating action
+                button.</span>
+            </li>
+            <li class="feature-list-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Learning Companion</strong>: Use the "Healer" AI to dive deeper into any topic found in
+                courses or QCMs.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta section">
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <h2>Ready to Experience These Features?</h2>
+        <p>Start your free trial today and discover why thousands of medical students choose HEAL.</p>
+        <div class="cta-buttons">
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-lg">
+            Start Free Trial
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="pricing.html" class="btn btn-outline btn-lg">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand footer-brand-link">
+            <div class="logo-icon-wrapper">
+              <div class="logo-icon footer-logo-icon">
+                <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="footer-brain-logo">
+              </div>
+              <div class="logo-ring"></div>
+              <div class="logo-ring logo-ring-2"></div>
+            </div>
+            <span class="brand-text footer-brand-text">HEAL</span>
+          </a>
+          <p class="footer-tagline">The ultimate medical education platform for students who want to learn smarter, not
+            harder.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Flashcards</a></li>
+            <li><a href="#">Practice Exams</a></li>
+            <li><a href="#">AI Tutor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">API</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 HEAL. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="http://localhost:3000/privacy">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/spectacular.js"></script>
+</body>
+
+</html>

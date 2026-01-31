@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Contact HEAL - Get in touch with our team for support, sales inquiries, or partnerships.">
+  <meta name="keywords" content="contact HEAL, support, sales, medical education help">
+  <meta name="author" content="HEAL">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/heal_logo.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/spectacular.css">
+
+  <title>Contact Us - HEAL | Get in Touch</title>
+</head>
+
+<body>
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Aurora Background -->
+  <div class="aurora-container">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="logo-icon-wrapper">
+          <div class="logo-icon">
+            <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="navbar-brain-logo">
+          </div>
+          <div class="logo-ring"></div>
+          <div class="logo-ring logo-ring-2"></div>
+        </div>
+        <span class="brand-text">HEAL</span>
+      </a>
+
+      <div class="navbar-menu" id="navbarMenu">
+        <ul class="navbar-links">
+          <li><a href="index.html" class="nav-link-animated">Home</a></li>
+          <li><a href="features.html" class="nav-link-animated">Features</a></li>
+          <li><a href="pricing.html" class="nav-link-animated">Pricing</a></li>
+          <li><a href="about.html" class="nav-link-animated">About</a></li>
+          <li><a href="contact.html" class="active nav-link-animated">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-glow magnetic-btn">
+            <span class="btn-text">Get Started</span>
+            <span class="btn-shine"></span>
+          </a>
+        </div>
+      </div>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Contact Hero -->
+  <section class="contact-hero" style="position: relative; overflow: hidden;">
+    <!-- 3D DNA Double Helix Animation -->
+    <div class="dna-helix-3d" style="left: 3%; right: auto;">
+      <div class="dna-helix-wrapper">
+        <div class="dna-strand-left"></div>
+        <div class="dna-strand-right"></div>
+        <div class="dna-rungs">
+          <div class="dna-rung" style="--i: 0"></div>
+          <div class="dna-rung" style="--i: 1"></div>
+          <div class="dna-rung" style="--i: 2"></div>
+          <div class="dna-rung" style="--i: 3"></div>
+          <div class="dna-rung" style="--i: 4"></div>
+          <div class="dna-rung" style="--i: 5"></div>
+          <div class="dna-rung" style="--i: 6"></div>
+          <div class="dna-rung" style="--i: 7"></div>
+          <div class="dna-rung" style="--i: 8"></div>
+          <div class="dna-rung" style="--i: 9"></div>
+          <div class="dna-rung" style="--i: 10"></div>
+          <div class="dna-rung" style="--i: 11"></div>
+          <div class="dna-rung" style="--i: 12"></div>
+          <div class="dna-rung" style="--i: 13"></div>
+          <div class="dna-rung" style="--i: 14"></div>
+          <div class="dna-rung" style="--i: 15"></div>
+          <div class="dna-rung" style="--i: 16"></div>
+          <div class="dna-rung" style="--i: 17"></div>
+          <div class="dna-rung" style="--i: 18"></div>
+          <div class="dna-rung" style="--i: 19"></div>
+        </div>
+        <div class="dna-particles">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <div class="hero-badge glass-card" style="margin: 0 auto 24px; display: inline-flex;">
+          <div class="badge-pulse"></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="badge-text">Get in Touch</span>
+        </div>
+        <h1>We'd Love to <span class="text-gradient-animated">Hear from You</span></h1>
+        <p style="max-width: 600px; margin: 24px auto 0; font-size: 1.125rem; color: rgba(255, 255, 255, 0.7);">
+          Have questions, feedback, or need support? Our team is here to help you succeed in your medical education
+          journey.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="contact-grid" data-animate="fade-in-up">
+        <!-- Contact Information -->
+        <div class="contact-info">
+          <h3 style="font-size: 1.5rem; margin-bottom: 32px;">Contact <span class="text-gradient">Information</span>
+          </h3>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <div class="contact-info-content">
+              <h4>Email Us</h4>
+              <p>support@HEAL.com</p>
+              <p>sales@HEAL.com</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div class="contact-info-content">
+              <h4>Call Us</h4>
+              <p>+1 (555) 123-4567</p>
+              <p>Mon-Fri, 9am-6pm EST</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div class="contact-info-content">
+              <h4>Visit Us</h4>
+              <p>123 Medical Center Drive</p>
+              <p>San Francisco, CA 94102</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div class="contact-info-content">
+              <h4>Response Time</h4>
+              <p>We typically respond within 24 hours</p>
+              <p>Priority support for Pro users</p>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--color-border);">
+            <h4 style="font-size: 1rem; margin-bottom: 16px;">Follow Us</h4>
+            <div class="footer-social">
+              <a href="#" aria-label="Twitter" class="social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                </svg>
+              </a>
+              <a href="#" aria-label="LinkedIn" class="social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <a href="#" aria-label="Instagram" class="social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a href="#" aria-label="YouTube" class="social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="card contact-form">
+          <h3 style="font-size: 1.5rem; margin-bottom: 32px;">Send us a <span class="text-gradient">Message</span></h3>
+
+          <form id="contactForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" class="form-input" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Doe" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject *</label>
+              <select id="subject" name="subject" class="form-select" required>
+                <option value="" disabled selected>Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="support">Technical Support</option>
+                <option value="sales">Sales / Enterprise</option>
+                <option value="partnership">Partnership Opportunity</option>
+                <option value="feedback">Product Feedback</option>
+                <option value="billing">Billing Question</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Message *</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Tell us how we can help you..."
+                required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                <input type="checkbox" name="newsletter"
+                  style="margin-top: 4px; width: 18px; height: 18px; accent-color: var(--color-primary);">
+                <span style="font-size: 0.875rem; color: var(--color-text-tertiary);">
+                  I'd like to receive product updates, tips, and educational content from HEAL. You can unsubscribe
+                  anytime.
+                </span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Send Message
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq section" style="background: rgba(0, 0, 0, 0.2);">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <h2>Quick <span class="text-gradient-animated">Answers</span></h2>
+        <p style="color: rgba(255, 255, 255, 0.6);">Find answers to common questions before reaching out.</p>
+      </div>
+
+      <div class="faq-container" data-animate="fade-in-up">
+        <div class="faq-item active glass-card">
+          <button class="faq-question">
+            How do I reset my password?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>You can reset your password by clicking "Forgot Password" on the login page. We'll send you an email with
+              instructions to create a new password. If you don't receive the email within a few minutes, check your
+              spam folder.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            How do I cancel my subscription?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>You can cancel your subscription anytime from your Account Settings > Subscription page. Your access will
+              continue until the end of your current billing period. We don't do any hidden fees or auto-renewals after
+              cancellation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            Can I get a refund?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! We offer a 30-day money-back guarantee for all paid plans. If you're not satisfied with HEAL for any
+              reason, contact us within 30 days of purchase and we'll issue a full refund, no questions asked.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            Do you offer student discounts?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Our pricing is already designed with students in mind. For those facing financial hardship, we have a
+              scholarship program. Please contact us with your .edu email address and a brief explanation of your
+              situation, and we'll do our best to help.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            How do I report a bug or request a feature?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>We love hearing from our users! Use the contact form above and select "Product Feedback" as the subject.
+              Include as much detail as possible - for bugs, let us know what you were doing when the issue occurred,
+              and for features, tell us how it would help your learning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support Options -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <h2>Other Ways to Get <span class="text-gradient-animated">Help</span></h2>
+        <p style="color: rgba(255, 255, 255, 0.6);">Choose the support option that works best for you.</p>
+      </div>
+
+      <div class="features-grid" data-animate="fade-in-up">
+        <div class="card feature-card glass-card" style="text-align: center;">
+          <div class="card-icon" style="margin: 0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <h3 class="card-title">Help Center</h3>
+          <p class="card-description">Browse our comprehensive knowledge base with tutorials, guides, and
+            troubleshooting tips.</p>
+          <a href="http://localhost:3000/login" class="btn btn-secondary magnetic-btn" style="margin-top: 16px;">
+            Visit Help Center
+          </a>
+        </div>
+
+        <div class="card feature-card glass-card" style="text-align: center;">
+          <div class="card-icon" style="margin: 0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3 class="card-title">Community Forum</h3>
+          <p class="card-description">Connect with other medical students, share study tips, and get answers from the
+            community.</p>
+          <a href="http://localhost:3000/login" class="btn btn-secondary magnetic-btn" style="margin-top: 16px;">
+            Join Community
+          </a>
+        </div>
+
+        <div class="card feature-card glass-card" style="text-align: center;">
+          <div class="card-icon" style="margin: 0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <h3 class="card-title">Video Tutorials</h3>
+          <p class="card-description">Watch step-by-step video guides on how to get the most out of HEAL features.</p>
+          <a href="http://localhost:3000/login" class="btn btn-secondary magnetic-btn" style="margin-top: 16px;">
+            Watch Videos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta section">
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <h2>Ready to Transform Your Learning?</h2>
+        <p>Join thousands of medical students learning smarter with HEAL.</p>
+        <div class="cta-buttons">
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-lg btn-glow magnetic-btn">
+            Get Started
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="pricing.html" class="btn btn-outline btn-lg magnetic-btn">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand footer-brand-link">
+            <div class="logo-icon-wrapper">
+              <div class="logo-icon footer-logo-icon">
+                <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="footer-brain-logo">
+              </div>
+              <div class="logo-ring"></div>
+              <div class="logo-ring logo-ring-2"></div>
+            </div>
+            <span class="brand-text footer-brand-text">HEAL</span>
+          </a>
+          <p class="footer-tagline">The ultimate medical education platform for students who want to learn smarter, not
+            harder.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Flashcards</a></li>
+            <li><a href="#">Practice Exams</a></li>
+            <li><a href="#">AI Tutor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">API</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 HEAL. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="http://localhost:3000/privacy">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/spectacular.js"></script>
+</body>
+
+</html>

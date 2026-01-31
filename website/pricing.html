@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="HEAL pricing - Choose the perfect plan for your medical education journey. Free trial available for all paid plans.">
+  <meta name="keywords" content="medical education pricing, study subscription, medical learning plans">
+  <meta name="author" content="HEAL">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/heal_logo.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/spectacular.css">
+
+  <title>Pricing - HEAL | Flexible Plans for Every Student</title>
+</head>
+
+<body>
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Aurora Background -->
+  <div class="aurora-container">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="logo-icon-wrapper">
+          <div class="logo-icon">
+            <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="navbar-brain-logo">
+          </div>
+          <div class="logo-ring"></div>
+          <div class="logo-ring logo-ring-2"></div>
+        </div>
+        <span class="brand-text">HEAL</span>
+      </a>
+
+      <div class="navbar-menu" id="navbarMenu">
+        <ul class="navbar-links">
+          <li><a href="index.html" class="nav-link-animated">Home</a></li>
+          <li><a href="features.html" class="nav-link-animated">Features</a></li>
+          <li><a href="pricing.html" class="active nav-link-animated">Pricing</a></li>
+          <li><a href="about.html" class="nav-link-animated">About</a></li>
+          <li><a href="contact.html" class="nav-link-animated">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-glow magnetic-btn">
+            <span class="btn-text">Get Started</span>
+            <span class="btn-shine"></span>
+          </a>
+        </div>
+      </div>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Pricing Hero -->
+  <section class="pricing-hero" style="position: relative; overflow: hidden;">
+    <!-- 3D DNA Double Helix Animation -->
+    <div class="dna-helix-3d" style="left: 3%; right: auto;">
+      <div class="dna-helix-wrapper">
+        <div class="dna-strand-left"></div>
+        <div class="dna-strand-right"></div>
+        <div class="dna-rungs">
+          <div class="dna-rung" style="--i: 0"></div>
+          <div class="dna-rung" style="--i: 1"></div>
+          <div class="dna-rung" style="--i: 2"></div>
+          <div class="dna-rung" style="--i: 3"></div>
+          <div class="dna-rung" style="--i: 4"></div>
+          <div class="dna-rung" style="--i: 5"></div>
+          <div class="dna-rung" style="--i: 6"></div>
+          <div class="dna-rung" style="--i: 7"></div>
+          <div class="dna-rung" style="--i: 8"></div>
+          <div class="dna-rung" style="--i: 9"></div>
+          <div class="dna-rung" style="--i: 10"></div>
+          <div class="dna-rung" style="--i: 11"></div>
+          <div class="dna-rung" style="--i: 12"></div>
+          <div class="dna-rung" style="--i: 13"></div>
+          <div class="dna-rung" style="--i: 14"></div>
+          <div class="dna-rung" style="--i: 15"></div>
+          <div class="dna-rung" style="--i: 16"></div>
+          <div class="dna-rung" style="--i: 17"></div>
+          <div class="dna-rung" style="--i: 18"></div>
+          <div class="dna-rung" style="--i: 19"></div>
+        </div>
+        <div class="dna-particles">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <div class="hero-badge glass-card" style="margin: 0 auto 24px; display: inline-flex;">
+          <div class="badge-pulse"></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span class="badge-text">Simple Pricing</span>
+        </div>
+        <h1>Choose Your <span class="text-gradient-animated">Learning Path</span></h1>
+        <p style="max-width: 600px; margin: 24px auto 0; font-size: 1.125rem; color: var(--color-text-secondary);">
+          Flexible plans designed for every stage of your medical education. Start free, upgrade when you're ready.
+        </p>
+      </div>
+
+      <!-- Billing Toggle -->
+      <div class="pricing-toggle" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+        <span class="active" id="monthlyLabel">Monthly</span>
+        <div class="toggle-switch" id="billingToggle"></div>
+        <span id="yearlyLabel">Yearly <span style="color: var(--color-primary); font-weight: 600;">(Save
+            20%)</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="pricing-grid" data-animate="fade-in-up">
+        <!-- Starter Plan -->
+        <div class="card pricing-card glass-card">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price">
+            <span class="pricing-amount">Free</span>
+            <span class="pricing-period">forever</span>
+          </div>
+          <p style="color: var(--color-text-tertiary); margin-bottom: 24px; font-size: 0.9375rem;">
+            Perfect for trying out HEAL and casual studying.
+          </p>
+          <div class="pricing-features">
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>500 flashcards</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Basic spaced repetition</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Progress tracking</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Community access</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Mobile app access</span>
+            </div>
+            <div class="pricing-feature" style="opacity: 0.4;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+              <span>AI Tutor</span>
+            </div>
+            <div class="pricing-feature" style="opacity: 0.4;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+              <span>Practice exams</span>
+            </div>
+          </div>
+          <a href="http://localhost:3000/login" class="btn btn-secondary magnetic-btn">Get Started</a>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="card pricing-card pricing-featured glass-card">
+          <div class="featured-badge">Most Popular</div>
+          <div class="pricing-plan">Pro</div>
+          <div class="pricing-price">
+            <span class="pricing-amount" data-monthly="$19" data-yearly="$15">$19</span>
+            <span class="pricing-period">/month</span>
+          </div>
+          <p style="color: var(--color-text-tertiary); margin-bottom: 24px; font-size: 0.9375rem;">
+            Everything you need to ace your medical exams.
+          </p>
+          <div class="pricing-features">
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Unlimited</strong> flashcards</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Advanced spaced repetition</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>AI-powered tutor</strong></span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Full analytics dashboard</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Practice exams</strong></span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Priority email support</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Import/export data</span>
+            </div>
+          </div>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-glow magnetic-btn">Start 7-Day Free Trial</a>
+        </div>
+
+        <!-- Institution Plan -->
+        <div class="card pricing-card glass-card">
+          <div class="pricing-plan">Institution</div>
+          <div class="pricing-price">
+            <span class="pricing-amount">Custom</span>
+            <span class="pricing-period">pricing</span>
+          </div>
+          <p style="color: var(--color-text-tertiary); margin-bottom: 24px; font-size: 0.9375rem;">
+            For medical schools and large study groups.
+          </p>
+          <div class="pricing-features">
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Everything in Pro</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Admin dashboard</strong></span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Bulk user management</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Custom content creation</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>LMS integration</strong></span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Dedicated account manager</span>
+            </div>
+            <div class="pricing-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Custom reporting</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-secondary magnetic-btn">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Comparison -->
+  <section class="section" style="background: rgba(0, 0, 0, 0.2);">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <h2>Compare <span class="text-gradient-animated">All Features</span></h2>
+        <p style="color: var(--color-text-tertiary);">See exactly what's included in each plan to make the right choice
+          for your needs.</p>
+      </div>
+
+      <div class="glass-card" style="overflow-x: auto; padding: 0;" data-animate="fade-in-up">
+        <table style="width: 100%; min-width: 700px; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th
+                style="text-align: left; padding: 20px 24px; border-bottom: 1px solid var(--color-border); font-weight: 600; color: var(--color-text-primary);">
+                Feature</th>
+              <th
+                style="text-align: center; padding: 20px 24px; border-bottom: 1px solid var(--color-border); font-weight: 600; color: var(--color-text-secondary);">
+                Starter</th>
+              <th
+                style="text-align: center; padding: 20px 24px; border-bottom: 1px solid var(--color-border); font-weight: 600; color: #4ade80;">
+                Pro</th>
+              <th
+                style="text-align: center; padding: 20px 24px; border-bottom: 1px solid var(--color-border); font-weight: 600; color: var(--color-text-secondary);">
+                Institution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Flashcards</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">
+                500</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: #4ade80; font-weight: 600;">
+                Unlimited</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: #4ade80; font-weight: 600;">
+                Unlimited</td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Spaced Repetition</td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                AI Tutor</td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)"
+                  stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Practice Exams</td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)"
+                  stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Advanced Analytics</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">
+                Basic</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: #4ade80; font-weight: 600;">
+                Full</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: #4ade80; font-weight: 600;">
+                Custom</td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Mobile Apps</td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Support</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">
+                Community</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: #4ade80; font-weight: 600;">
+                Priority Email</td>
+              <td
+                style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: #4ade80; font-weight: 600;">
+                Dedicated</td>
+            </tr>
+            <tr>
+              <td
+                style="padding: 16px 24px; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                Admin Dashboard</td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)"
+                  stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)"
+                  stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </td>
+              <td style="text-align: center; padding: 16px 24px; border-bottom: 1px solid var(--color-border);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 16px 24px; color: var(--color-text-secondary);">LMS Integration</td>
+              <td style="text-align: center; padding: 16px 24px;"><svg width="20" height="20" viewBox="0 0 24 24"
+                  fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg></td>
+              <td style="text-align: center; padding: 16px 24px;"><svg width="20" height="20" viewBox="0 0 24 24"
+                  fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg></td>
+              <td style="text-align: center; padding: 16px 24px;"><svg width="20" height="20" viewBox="0 0 24 24"
+                  fill="none" stroke="#4ade80" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <h2>Pricing <span class="text-gradient-animated">FAQ</span></h2>
+        <p style="color: var(--color-text-muted);">Common questions about our pricing and plans.</p>
+      </div>
+
+      <div class="faq-container" data-animate="fade-in-up">
+        <div class="faq-item active glass-card">
+          <button class="faq-question">
+            <span>Can I try Pro features before subscribing?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! All Pro plans come with a 7-day free trial. You'll get full access to all Pro features during the
+              trial period. No credit card is required to start - we only want you to pay when you're convinced that
+              HEAL is the right tool for your medical journey.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>Can I cancel my subscription anytime?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. You can cancel your subscription at any time from your account settings with just two clicks.
+              You'll continue to have access to Pro features until the end of your current billing period. We believe in
+              transparency - no hidden fees, no complicated cancellation calls.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>What payment methods do you accept?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>We accept all major global payment methods, including all major credit cards (Visa, Mastercard, American
+              Express), PayPal, and Apple/Google Pay. All transactions are encrypted and processed securely via Stripe,
+              the world leader in online payments.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>Is there a student discount?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>The Pro plan is already heavily discounted for individual students. However, if you are a part of a
+              medical student organization or a large study group, please contact us about our "Group Mastery" rates
+              which offer additional savings.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>What happens to my data if I downgrade?</span>
+            <div class="faq-icon">
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>Your hard-earned knowledge is safe. If you decide to downgrade to the Starter plan, all your created
+              flashcards and study history will be preserved. You will simply lose access to Pro-exclusive features like
+              the AI Tutor and full Advanced Analytics until you decide to upgrade again.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA Section -->
+  <section class="cta section">
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <h2>Ready to Start Your Medical Journey?</h2>
+        <p>Join thousands of medical students learning smarter with HEAL.</p>
+        <div class="cta-buttons">
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-lg btn-glow magnetic-btn">
+            Get Started
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="contact.html" class="btn btn-outline btn-lg magnetic-btn">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand footer-brand-link">
+            <div class="logo-icon-wrapper">
+              <div class="logo-icon footer-logo-icon">
+                <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="footer-brain-logo">
+              </div>
+              <div class="logo-ring"></div>
+              <div class="logo-ring logo-ring-2"></div>
+            </div>
+            <span class="brand-text footer-brand-text">HEAL</span>
+          </a>
+          <p class="footer-tagline">The ultimate medical education platform for students who want to learn smarter, not
+            harder.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Flashcards</a></li>
+            <li><a href="#">Practice Exams</a></li>
+            <li><a href="#">AI Tutor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">API</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 HEAL. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="http://localhost:3000/privacy">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/spectacular.js"></script>
+</body>
+
+</html>

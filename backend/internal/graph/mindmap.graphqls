@@ -1,0 +1,21 @@
+# Mind Map GraphQL Schema
+# Separated to use mindmap.resolvers.go for implementations
+
+extend type Query {
+  # Mind Maps
+  getConstellationData: [ConstellationDay!]!
+  getMindMap(id: ID!): MindMap @auth
+  getMindMapByObjective(input: GetMindMapByObjectiveInput!): MindMap @auth
+  getMyMindMaps: [MindMap!]! @auth
+  getFavoriteMindMaps: [MindMapFavorite!]! @auth
+}
+
+extend type Mutation {
+  # Mind Maps
+  createMindMap(input: CreateMindMapInput!): MindMap! @auth
+  updateMindMapTemplate(id: ID!, templateData: JSON!): MindMap! @auth
+  deleteMindMap(id: ID!): Boolean! @auth
+  saveMindMapOverlay(input: SaveMindMapOverlayInput!): UserMindMapOverlay! @auth
+  resetMindMapOverlay(mindMapId: ID!): Boolean! @auth
+  toggleMindMapFavorite(mindMapId: ID!): Boolean! @auth
+}

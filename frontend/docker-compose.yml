@@ -1,0 +1,25 @@
+services:
+  frontend:
+    hostname: frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_GRAPHQL_URL: ${NEXT_PUBLIC_GRAPHQL_URL}
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID}
+        NEXT_PUBLIC_FACEBOOK_APP_ID: ${NEXT_PUBLIC_FACEBOOK_APP_ID}
+    image: registry.gitlab.com/neuro_heal/frontend:latest
+    container_name: healapp-frontend
+    env_file:
+      - .env.local
+    ports:
+      - "3000:3000"
+    networks:
+      - healapp-network
+    restart: unless-stopped
+
+networks:
+  healapp-network:
+    external: true
+    name: ${BACKEND_NETWORK_NAME:-backend_healapp-network}

@@ -1,0 +1,112 @@
+# gqlgen configuration
+# https://gqlgen.com/config/
+
+schema:
+  - internal/graph/*.graphqls
+
+exec:
+  filename: internal/graph/generated.go
+  package: graph
+
+model:
+  filename: internal/graph/models_gen.go
+  package: graph
+
+resolver:
+  layout: follow-schema
+  dir: internal/graph
+  package: graph
+  filename_template: "{name}.resolvers.go"
+
+autobind:
+  - "github.com/neurovers/heal/backend/internal/domain"
+
+models:
+  ID:
+    model:
+      - github.com/99designs/gqlgen/graphql.ID
+      - github.com/99designs/gqlgen/graphql.Int
+      - github.com/99designs/gqlgen/graphql.Int64
+      - github.com/99designs/gqlgen/graphql.Int32
+  Int:
+    model:
+      - github.com/99designs/gqlgen/graphql.Int
+      - github.com/99designs/gqlgen/graphql.Int64
+      - github.com/99designs/gqlgen/graphql.Int32
+  DateTime:
+    model:
+      - github.com/99designs/gqlgen/graphql.Time
+  JSON:
+    model:
+      - github.com/99designs/gqlgen/graphql.Map
+  Upload:
+    model:
+      - github.com/99designs/gqlgen/graphql.Upload
+  # Custom models (defined in models_custom.go - skip generation)
+  SecurityStatus:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.SecurityStatus
+  TOTPSetupResponse:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.TOTPSetupResponse
+  ResetAccountResult:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.ResetAccountResult
+  SetPasswordInput:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.SetPasswordInput
+  EnableTwoFactorInput:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.EnableTwoFactorInput
+  DisableTwoFactorInput:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.DisableTwoFactorInput
+  ResetAccountInput:
+    model:
+      - github.com/neurovers/heal/backend/internal/graph.ResetAccountInput
+  NotificationPreferencesInput:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.NotificationPreferencesInput
+  NotificationPreferences:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.NotificationPreferences
+  # Gamification types (use domain types directly)
+  LeaderboardPeriod:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.LeaderboardPeriod
+  LeaderboardEntry:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.LeaderboardEntry
+  LeaderboardResponse:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.LeaderboardResponse
+  UserRankInfo:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.UserRankInfo
+  UserBadge:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.UserBadge
+  StarTransaction:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.StarTransaction
+  StarAwardEvent:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.StarAwardEvent
+  BadgeType:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.BadgeType
+  # Profile types (use domain types)
+  ConnectedAccount:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.ConnectedAccount
+  AccountInfo:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.AccountInfo
+  # Profile enums (use domain types)
+  StudentFaculty:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.StudentFaculty
+  StudentStatusType:
+    model:
+      - github.com/neurovers/heal/backend/internal/domain.StudentStatusType
+omit_slice_element_pointers: true

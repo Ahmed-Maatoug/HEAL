@@ -1,0 +1,54 @@
+# Heal EdTech Platform - Backend .gitignore
+
+# Binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of go coverage
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+tmp/
+*.tmp
+*.temp
+*.log
+
+# Build artifacts
+build/
+dist/
+
+# Air (hot reload)
+tmp/
+
+# Vendor (if using vendoring)
+# vendor/
+
+# Debug
+__debug_bin*

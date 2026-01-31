@@ -1,0 +1,465 @@
+# Heal EdTech Platform - GraphQL Schema
+# Main schema file with directives and scalars
+
+scalar DateTime
+scalar JSON
+scalar Upload
+
+directive @auth on FIELD_DEFINITION
+directive @hasRole(role: UserRole!) on FIELD_DEFINITION
+
+# ============================================
+# ENUMS
+# ============================================
+
+enum UserRole {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum ContentStatus {
+  ACTIVE
+  DRAFT
+  ARCHIVED
+}
+
+enum MediaType {
+  PDF
+  VIDEO
+  AUDIO
+  TEXT
+  INTERACTIVE
+}
+
+enum ExamType {
+  QUIZ
+  MODULE_EXAM
+  CHAPTER_EXAM
+  OBJECTIVE_SERIES
+  CERTIFICATION_SERIES
+  MOCK_EXAM
+  FINAL_EXAM
+  PRACTICE_EXAM
+}
+
+enum QuestionType {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuestionStatus {
+  UNUSED
+  CORRECT
+  INCORRECT
+  MARKED
+  OMITTED
+}
+
+enum ExamDay {
+  JOUR_1
+  JOUR_2
+}
+
+enum ReviewQuality {
+  AGAIN
+  HARD
+  GOT_IT
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  PENDING
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentGateway {
+  CLICTOPAY
+  KONNECT
+  FLOUSI
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+enum NotificationType {
+  WELCOME
+  ACCOUNT_LINKED
+  EXAM_REMINDER
+  GRADE_UPDATE
+  PAYMENT_SUCCESS
+  SUBSCRIPTION_EXPIRY
+  SUBSCRIPTION_UPDATED
+  SYSTEM_ANNOUNCEMENT
+  INFO
+  COURSE_COMPLETED
+  PASSWORD_UPDATED
+  PROFILE_UPDATED
+  WARNING
+  ERROR
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ActivityType {
+  COURSE_STARTED
+  COURSE_COMPLETED
+  LESSON_COMPLETED
+  EXAM_SUBMITTED
+  FLASHCARD_REVIEWED
+  NOTE_CREATED
+  ACHIEVEMENT_EARNED
+}
+
+enum TaskType {
+  TUTORIAL
+  REVIEW_FLASHCARDS
+  PRACTICE_QUESTIONS
+  MOCK_EXAM
+  REVISION
+}
+
+enum QCMProgressType {
+  CERTIFICATION_SERIES
+  OBJECTIVE_SERIES
+  EXAM
+}
+
+enum QCMSessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum QCMSessionMode {
+  standard
+  timed
+}
+
+enum LeaderboardPeriod {
+  monthly
+  all_time
+}
+
+enum Faculty {
+  FM_TUNIS
+  FM_MONASTIR
+  FM_SOUSSE
+  FM_SFAX
+}
+
+enum BadgeType {
+  FACULTY_CHAMPION
+  NATIONAL_LEGEND
+  TITAN_OF_MEDICINE
+}
+
+# ============================================
+# ROOT TYPES
+# ============================================
+
+type Query {
+  # Auth
+  me: User! @auth
+
+  # Security
+  securityStatus: SecurityStatus! @auth
+  twoFactorEnabled: Boolean! @auth
+
+  # Account Info (profile page data)
+  accountInfo: AccountInfo! @auth
+
+  # Users
+  user(id: ID!): User @auth
+
+  # Content
+  specialties: [Specialty!]!
+  specialty(id: ID!): Specialty
+  specialtyByCode(code: String!): Specialty
+  modules(specialtyId: ID!): [Module!]!
+  module(id: ID!): Module
+  chapters(moduleId: ID!): [Chapter!]!
+  chapter(id: ID!): Chapter
+  lessons(chapterId: ID!): [Lesson!]!
+  lesson(id: ID!): Lesson
+
+  # Exams
+  exams(filter: ExamFilter): [Exam!]!
+  exam(id: ID!): Exam
+  examsByModule(moduleId: ID!): [Exam!]!
+  examsBySpecialty(specialtyId: ID!): [Exam!]!
+  questionCountsBySpecialty: [SpecialtyQuestionCount!]!
+
+  # Questions
+  questions(examId: ID!): [Question!]!
+  questionAnswers(questionIds: [ID!]!): [Question!]!
+
+  # Submissions
+  submission(id: ID!): ExamSubmission @auth
+  mySubmissions(examId: ID): [ExamSubmission!]! @auth
+
+  # QBank
+  qbankQuestions(filter: QBankFilter!, pagination: PaginationInput): QBankConnection! @auth
+  qbankStats: QBankStats! @auth
+  qbankStatsBySpecialty(specialtyId: ID!): QBankStats! @auth
+  markedQuestions(pagination: PaginationInput): QBankConnection! @auth
+  questionHistory(questionId: ID!): QuestionHistory @auth
+
+  # Certification
+  certificationDays: [CertificationDay!]!
+  certificationDaysWithSpecialties: [CertificationDay!]!
+  certificationDay(id: ID!): CertificationDay
+  certificationSpecialties(dayId: ID): [CertificationSpecialty!]!
+  certificationSpecialty(id: ID!): CertificationSpecialty
+  certificationSpecialtyBySlug(slug: String!): CertificationSpecialty
+  certificationSeries(specialtyId: ID): [CertificationSeries!]!
+  certificationSeriesById(id: ID!): CertificationSeries
+  certificationSeriesWithQuestions(id: ID!): CertificationSeries
+
+  # Flashcards
+  myDecks: [FlashcardDeck!]! @auth
+  readyDecks: [FlashcardDeck!]!
+  deck(id: ID!): FlashcardDeck
+  cards(deckId: ID!): [Flashcard!]!
+  card(id: ID!): Flashcard
+  dueCards(deckId: ID): [Flashcard!]! @auth
+  studySession(deckId: ID!): StudySession! @auth
+  flashcardSettings: FlashcardSettings! @auth
+
+  # Notes
+  notes(filter: NoteFilter, pagination: PaginationInput): NoteConnection! @auth
+  note(id: ID!): Note @auth
+  noteTags: [String!]! @auth
+  noteStats: NoteStats! @auth
+
+  # Dashboard
+  dashboardStats: DashboardStats! @auth
+  recentCourses(limit: Int): [RecentCourse!]! @auth
+  recentActivity(limit: Int): [RecentActivity!]! @auth
+  certificationProgress: [CertificationProgress!]! @auth
+
+  # Analytics
+  analyticsCategories: [AnalyticsCategory!]! @auth
+  quickStats: QuickStats! @auth
+  performanceBySpecialty: [SpecialtyPerformance!]! @auth
+  performanceBySystem: [SystemPerformance!]! @auth
+  progressTrends(days: Int): [ProgressTrend!]! @auth
+
+  # Study Planner
+  myStudyPlans: [StudyPlan!]! @auth
+  studyPlan(id: ID!): StudyPlan @auth
+  todaysTasks: [StudyTask!]! @auth
+  overdueTasks: [StudyTask!]! @auth
+
+  # Subscriptions
+  subscriptionPlans: [SubscriptionPlan!]!
+  mySubscription: UserSubscription @auth
+  myPayments: [Payment!]! @auth
+  validateCoupon(code: String!): Coupon
+
+  # Notifications
+  notifications(unreadOnly: Boolean): [Notification!]! @auth
+  unreadNotificationCount: Int! @auth
+  notificationPreferences: NotificationPreferences! @auth
+
+  # Universities
+  universities: [University!]!
+
+  # Highlights
+  highlights(filter: HighlightFilter!): [Highlight!]! @auth
+  highlight(id: ID!): Highlight @auth
+  highlightsByCourse(certificationSlug: String!, objectiveSlug: String!): [Highlight!]! @auth
+
+  # QCM Progress Tracking (batch queries for performance)
+  certificationSeriesProgress(seriesId: ID!): QCMProgressData @auth
+  batchCertificationSeriesProgress(seriesIds: [ID!]!): [CertificationSeriesProgressItem!]! @auth
+  objectiveProgress(moduleId: ID!, faculty: String!, year: String!): QCMProgressData @auth
+  batchObjectiveProgress(moduleId: ID!, pairs: [FacultyYearInput!]!): [ObjectiveProgressItem!]! @auth
+  examProgressByDay(day: ExamDay!, faculty: String!, year: String!): QCMProgressData @auth
+  batchExamProgress(day: ExamDay!, pairs: [FacultyYearInput!]!): [ExamProgressItem!]! @auth
+  specialtyOverallProgress(specialtyId: ID!): SpecialtyOverallProgress @auth
+
+  # QCM Sessions
+  getQCMSession(input: GetQCMSessionInput!): QCMSession @auth
+  getAllActiveQCMSessions(input: GetQCMSessionInput!): [QCMSessionSummary!]! @auth
+
+  # Course Progress
+  getCourseProgress(courseId: Int!): CourseProgress @auth
+  getBatchCourseProgress(courseIds: [Int!]!): [CourseProgress!]! @auth
+
+  # Healer AI
+  healerSessions(limit: Int, offset: Int): [HealerSession!]! @auth
+  healerActiveSession: HealerActiveSessionResponse @auth
+  healerSessionMessages(sessionId: ID!): [HealerMessage!]! @auth
+  healerQuickActions(pageType: String): [HealerQuickAction!]!
+
+  # Gamification
+  getFacultyLeaderboard(faculty: Faculty!, period: LeaderboardPeriod!, limit: Int, offset: Int): LeaderboardResponse! @auth
+  getNationalLeaderboard(period: LeaderboardPeriod!, limit: Int, offset: Int): LeaderboardResponse! @auth
+  getUserRankAndStars: UserRankInfo! @auth
+  getUserBadges: [UserBadge!]! @auth
+  getStarHistory(limit: Int): [StarTransaction!]! @auth
+}
+
+type Mutation {
+  # Auth
+  register(input: RegisterInput!): AuthPayload!
+  login(input: LoginInput!): AuthPayload!
+  logout: Boolean! @auth
+  refreshToken(refreshToken: String!): AuthPayload!
+  changePassword(input: ChangePasswordInput!): Boolean! @auth
+  forgotPassword(email: String!): Boolean!
+  resetPassword(input: ResetPasswordInput!): Boolean!
+  googleLogin(idToken: String!): AuthPayload!
+  facebookLogin(accessToken: String!): AuthPayload!
+
+  # Security - Password Management
+  setPassword(input: SetPasswordInput!): Boolean! @auth
+
+  # Security - Two-Factor Authentication
+  generateTOTPSecret: TOTPSetupResponse! @auth
+  enableTwoFactor(input: EnableTwoFactorInput!): Boolean! @auth
+  disableTwoFactor(input: DisableTwoFactorInput!): Boolean! @auth
+  initiateTwoFactorRecovery(email: String!): Boolean!
+  completeTwoFactorRecovery(token: String!): Boolean!
+
+  # Security - Account Reset
+  resetAccount(input: ResetAccountInput!): ResetAccountResult! @auth
+
+  # User
+  updateProfile(input: UpdateProfileInput!): User! @auth
+  updateStudentProfile(input: UpdateStudentProfileInput!): User! @auth
+  completeOnboarding(input: OnboardingInput!): User! @auth
+  uploadAvatar(file: Upload!): User! @auth
+  deleteAvatar: User! @auth
+
+  # Exam Session
+  startExam(examId: ID!): ExamSession! @auth
+  submitExam(input: SubmitExamInput!): ExamSubmission! @auth
+
+  # Question Interaction
+  markQuestion(questionId: ID!, marked: Boolean!): QuestionHistory! @auth
+  addQuestionNote(questionId: ID!, note: String!): QuestionHistory! @auth
+
+  # QBank
+  generateQBankTest(input: GenerateQBankTestInput!): Exam! @auth
+  syncBookmarks(questionIds: [ID!]!): [QuestionHistory!]! @auth
+
+  # Flashcards
+  createDeck(input: CreateDeckInput!): FlashcardDeck! @auth
+  updateDeck(id: ID!, input: UpdateDeckInput!): FlashcardDeck! @auth
+  deleteDeck(id: ID!): Boolean! @auth
+  copyDeck(id: ID!): FlashcardDeck! @auth
+  createCard(input: CreateCardInput!): Flashcard! @auth
+  updateCard(id: ID!, input: UpdateCardInput!): Flashcard! @auth
+  deleteCard(id: ID!): Boolean! @auth
+  importCardsJson(deckId: ID!, data: String!): [Flashcard!]! @auth
+  importCardsCsv(deckId: ID!, file: Upload!): [Flashcard!]! @auth
+  reviewCard(cardId: ID!, quality: ReviewQuality!): Flashcard! @auth
+  completeStudySession(deckId: ID!): FlashcardDeck! @auth
+  updateFlashcardSettings(input: FlashcardSettingsInput!): FlashcardSettings! @auth
+  resetFlashcardSettings: FlashcardSettings! @auth
+
+  # Notes
+  createNote(input: CreateNoteInput!): Note! @auth
+  updateNote(id: ID!, input: UpdateNoteInput!): Note! @auth
+  deleteNote(id: ID!): Boolean! @auth
+  pinNote(id: ID!, pinned: Boolean!): Note! @auth
+  favoriteNote(id: ID!, favorite: Boolean!): Note! @auth
+  duplicateNote(id: ID!): Note! @auth
+
+  # Study Planner
+  createStudyPlan(input: CreateStudyPlanInput!): StudyPlan! @auth
+  updateStudyPlan(id: ID!, input: UpdateStudyPlanInput!): StudyPlan! @auth
+  deleteStudyPlan(id: ID!): Boolean! @auth
+  createStudyTask(input: CreateStudyTaskInput!): StudyTask! @auth
+  updateStudyTask(id: ID!, input: UpdateStudyTaskInput!): StudyTask! @auth
+  deleteStudyTask(id: ID!): Boolean! @auth
+  completeStudyTask(id: ID!): StudyTask! @auth
+
+  # Dashboard
+  updateStreak: Int! @auth
+
+  # Payments
+  initiatePayment(input: InitiatePaymentInput!): PaymentInitiation! @auth
+  applyCoupon(code: String!): Coupon! @auth
+
+  # Subscription
+  cancelSubscription: UserSubscription! @auth
+  toggleAutoRenew(enabled: Boolean!): UserSubscription! @auth
+
+  # Notifications
+  markNotificationRead(id: ID!): Notification! @auth
+  markAllNotificationsRead: Int! @auth
+  updateNotificationPreferences(input: NotificationPreferencesInput!): NotificationPreferences! @auth
+  resetNotificationPreferences: NotificationPreferences! @auth
+
+  # Progress
+  updateLessonProgress(lessonId: ID!, status: String!, timeSpentMinutes: Int): LessonProgress! @auth
+
+  # Highlights
+  createHighlight(input: CreateHighlightInput!): Highlight! @auth
+  updateHighlight(id: ID!, input: UpdateHighlightInput!): Highlight! @auth
+  deleteHighlight(id: ID!): Boolean! @auth
+
+  # Highlight Annotations
+  addHighlightAnnotation(highlightId: ID!, content: String!): HighlightAnnotation! @auth
+  updateHighlightAnnotation(id: ID!, content: String!): HighlightAnnotation! @auth
+  deleteHighlightAnnotation(id: ID!): Boolean! @auth
+
+  # Highlight Flashcards
+  createHighlightFlashcard(highlightId: ID!, front: String!, back: String!): HighlightFlashcard! @auth
+
+  # Highlight Notebook
+  addHighlightToNotebook(highlightId: ID!, content: String!): HighlightNotebookEntry! @auth
+
+  # QCM Session Management
+  createQCMSession(input: CreateQCMSessionInput!): QCMSession! @auth
+  updateQCMSession(sessionId: ID!, input: UpdateQCMSessionInput!): QCMSessionUpdateResponse! @auth
+  completeQCMSession(sessionId: ID!, answers: JSON!): QCMSessionCompletionResult! @auth
+  resetQCMSession(sessionId: ID!): QCMSession! @auth
+  switchQCMSessionMode(input: SwitchQCMSessionModeInput!): QCMSession! @auth
+
+  # Course Progress
+  completeLessonProgress(courseId: Int!, lessonId: Int!, totalLessons: Int!): CourseProgress! @auth
+
+  # Healer AI (non-streaming operations)
+  healerChat(input: HealerChatInput!): HealerChatResponse! @auth
+  healerClearSession(sessionId: ID!): Boolean! @auth
+
+  # Gamification
+  updatePrivacyMode(anonymous: Boolean!): Boolean! @auth
+}
+
+type Subscription {
+  notificationReceived: Notification!
+  starsAwarded: StarAwardEvent!
+}

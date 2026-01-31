@@ -1,0 +1,979 @@
+/* Google Fonts import must be at the top */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,700;1,800;1,900&display=swap");
+
+@import "tailwindcss";
+
+/* ============================================
+   HEAL Design System CSS Variables
+   ============================================ */
+
+/* Dark Theme (Default) */
+:root {
+  /* Primary Colors */
+  --heal-primary: #2dd4a8;
+  --heal-primary-hover: #25b892;
+  --heal-primary-dark: #1a9d7a;
+  --heal-primary-glow: rgba(45, 212, 168, 0.4);
+  --heal-primary-shadow: rgba(45, 212, 168, 0.35);
+  --heal-primary-subtle: rgba(45, 212, 168, 0.1);
+
+  /* Background Colors */
+  --heal-bg-primary: #0d3d2d;
+  --heal-bg-secondary: #145c44;
+  --heal-bg-tertiary: #0a2e22;
+  --heal-bg-gradient: linear-gradient(
+    160deg,
+    #1a6b50 0%,
+    #125a42 30%,
+    #0d3d2d 70%,
+    #0a2e22 100%
+  );
+
+  /* Surface Colors (glass morphism) */
+  --heal-surface: rgba(255, 255, 255, 0.1);
+  --heal-surface-hover: rgba(255, 255, 255, 0.15);
+  --heal-surface-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Border Colors */
+  --heal-border: rgba(255, 255, 255, 0.1);
+  --heal-border-hover: rgba(255, 255, 255, 0.2);
+  --heal-border-focus: var(--heal-primary);
+
+  /* Text Colors */
+  --heal-text-primary: #ffffff;
+  --heal-text-secondary: rgba(255, 255, 255, 0.9);
+  --heal-text-tertiary: rgba(255, 255, 255, 0.7);
+  --heal-text-muted: rgba(255, 255, 255, 0.5);
+
+  /* Icon Colors */
+  --heal-icon: rgba(255, 255, 255, 0.5);
+  --heal-icon-hover: rgba(255, 255, 255, 1);
+  --heal-icon-active: var(--heal-primary);
+
+  /* Status Colors */
+  --heal-success: #22c55e;
+  --heal-error: #ef4444;
+  --heal-warning: #f59e0b;
+  --heal-info: #3b82f6;
+
+  /* Glow Effects */
+  --heal-glow-sm: 0 0 10px rgba(45, 212, 168, 0.2);
+  --heal-glow-md: 0 0 20px rgba(45, 212, 168, 0.3);
+  --heal-glow-lg: 0 0 30px rgba(45, 212, 168, 0.4);
+
+  /* Glass Effect */
+  --heal-blur: blur(20px);
+  --heal-backdrop: saturate(180%) blur(20px);
+
+  /* Spacing */
+  --heal-radius-sm: 8px;
+  --heal-radius-md: 12px;
+  --heal-radius-lg: 16px;
+  --heal-radius-xl: 24px;
+
+  /* Transitions */
+  --heal-transition-fast: 0.15s ease;
+  --heal-transition-base: 0.3s ease;
+  --heal-transition-slow: 0.5s ease;
+}
+
+/* Light Theme */
+[data-theme="light"],
+.light {
+  /* Primary Colors */
+  --heal-primary: #0f9d7a;
+  --heal-primary-hover: #0d8a6b;
+  --heal-primary-dark: #0a7860;
+  --heal-primary-glow: rgba(15, 157, 122, 0.3);
+  --heal-primary-shadow: rgba(15, 157, 122, 0.25);
+  --heal-primary-subtle: rgba(15, 157, 122, 0.08);
+
+  /* Background Colors */
+  --heal-bg-primary: #f0fdf4;
+  --heal-bg-secondary: #dcfce7;
+  --heal-bg-tertiary: #bbf7d0;
+  --heal-bg-gradient: linear-gradient(
+    160deg,
+    #f0fdf4 0%,
+    #dcfce7 50%,
+    #d1fae5 100%
+  );
+
+  /* Surface Colors */
+  --heal-surface: rgba(255, 255, 255, 0.85);
+  --heal-surface-hover: rgba(255, 255, 255, 0.95);
+  --heal-surface-subtle: rgba(255, 255, 255, 0.6);
+
+  /* Border Colors */
+  --heal-border: rgba(15, 157, 122, 0.2);
+  --heal-border-hover: rgba(15, 157, 122, 0.35);
+  --heal-border-focus: var(--heal-primary);
+
+  /* Text Colors */
+  --heal-text-primary: #064e3b;
+  --heal-text-secondary: #065f46;
+  --heal-text-tertiary: #047857;
+  --heal-text-muted: #6b7280;
+
+  /* Icon Colors */
+  --heal-icon: #6b7280;
+  --heal-icon-hover: #047857;
+  --heal-icon-active: var(--heal-primary);
+
+  /* Glow Effects */
+  --heal-glow-sm: 0 0 10px rgba(15, 157, 122, 0.15);
+  --heal-glow-md: 0 0 20px rgba(15, 157, 122, 0.2);
+  --heal-glow-lg: 0 0 30px rgba(15, 157, 122, 0.3);
+}
+
+/* Light mode specific overrides */
+[data-theme="light"] .heal-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(220, 252, 231, 0.9) 0%,
+    rgba(209, 250, 229, 0.85) 50%,
+    rgba(187, 247, 208, 0.8) 100%
+  );
+  border: 1px solid rgba(15, 157, 122, 0.25);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(15, 157, 122, 0.08);
+}
+
+[data-theme="light"] .heal-glass-card::before {
+  background: rgba(15, 157, 122, 0.15);
+}
+
+[data-theme="light"] .heal-glass-card::after {
+  background: rgba(15, 157, 122, 0.06);
+  filter: blur(100px);
+}
+
+[data-theme="light"] .heal-glass-card:hover {
+  border-color: rgba(15, 157, 122, 0.35);
+}
+
+[data-theme="light"] .heal-input {
+  color: #064e3b;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(15, 157, 122, 0.2);
+}
+
+[data-theme="light"] .heal-input::placeholder {
+  color: #9ca3af;
+}
+
+[data-theme="light"] .heal-input:focus {
+  border-color: #0f9d7a;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(15, 157, 122, 0.15);
+}
+
+[data-theme="light"] .heal-btn-primary {
+  background: linear-gradient(to right, #0f9d7a 0%, #10b981 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 157, 122, 0.3);
+}
+
+[data-theme="light"] .heal-btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(15, 157, 122, 0.4);
+}
+
+[data-theme="light"] .heal-btn-google {
+  color: #064e3b;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(15, 157, 122, 0.2);
+}
+
+[data-theme="light"] .heal-btn-google:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 157, 122, 0.35);
+}
+
+[data-theme="light"] .heal-checkbox {
+  border: 1px solid rgba(15, 157, 122, 0.3);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="light"] .heal-checkbox:hover {
+  border-color: #0f9d7a;
+}
+
+[data-theme="light"] .heal-checkbox.checked {
+  background: #0f9d7a;
+  border-color: #0f9d7a;
+}
+
+[data-theme="light"] .heal-divider::before,
+[data-theme="light"] .heal-divider::after {
+  background: rgba(15, 157, 122, 0.2);
+}
+
+[data-theme="light"] .heal-divider span {
+  color: #6b7280;
+  background: #f0fdf4;
+}
+
+[data-theme="light"] .heal-particle {
+  background: #0f9d7a;
+}
+
+/* Light mode ECG line */
+[data-theme="light"] .heal-ecg-line svg path[stroke="#064e3b"] {
+  stroke: #a7f3d0;
+}
+
+[data-theme="light"] .heal-ecg-line svg path[stroke="url(#pulseGradient)"] {
+  filter: drop-shadow(0 0 8px #0f9d7a);
+}
+
+/* Shine animation for buttons */
+@keyframes heal-shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Pulse glow animation */
+@keyframes heal-pulse-glow {
+  0%,
+  100% {
+    box-shadow: var(--heal-glow-sm);
+  }
+  50% {
+    box-shadow: var(--heal-glow-md);
+  }
+}
+
+/* Minimal Tailwind for utility classes - MUI handles most styling */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden !important;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar - hidden by default, visible on hover for accessibility */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+/* Show scrollbar on container hover */
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 168, 0.3);
+}
+
+*:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 168, 0.5);
+}
+
+/* Firefox - thin scrollbar, visible on hover */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: rgba(45, 212, 168, 0.3) transparent;
+}
+
+/* Light mode scrollbar colors */
+[data-theme="light"] *:hover::-webkit-scrollbar-thumb {
+  background: rgba(15, 157, 122, 0.3);
+}
+
+[data-theme="light"] *:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 157, 122, 0.5);
+}
+
+[data-theme="light"] *:hover {
+  scrollbar-color: rgba(15, 157, 122, 0.3) transparent;
+}
+
+/* ============================================
+   HEAL Auth Page Animations & Styles
+   ============================================ */
+
+/* Particle floating animation */
+@keyframes heal-float-particle {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(15px, -20px);
+    opacity: 0.5;
+  }
+}
+
+/* Float icon animation */
+@keyframes heal-float-icon {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+/* ECG line animation */
+@keyframes heal-ecg-move {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Navigation active indicator slide-in animation */
+@keyframes healNavSlideIn {
+  from {
+    transform: translateY(-50%) scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Navigation item subtle pulse for active state */
+@keyframes healNavActivePulse {
+  0%,
+  100% {
+    box-shadow: 2px 0 8px rgba(45, 212, 168, 0.3);
+  }
+  50% {
+    box-shadow: 2px 0 12px rgba(45, 212, 168, 0.5);
+  }
+}
+
+/* ============================================
+   Coming Soon Feature Animations
+   ============================================ */
+
+/* Coming Soon Badge - Pulsing breathing effect */
+@keyframes healComingSoonPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+}
+
+/* Coming Soon Badge Dot - For collapsed sidebar */
+@keyframes healComingSoonDot {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.6);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+  }
+}
+
+/* Gradient text shimmer for Coming Soon page */
+@keyframes healGradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Orbiting dots decoration */
+@keyframes healOrbit {
+  0% {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+/* Gentle glow pulse for Coming Soon page card */
+@keyframes healComingSoonGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(239, 68, 68, 0.1);
+  }
+  50% {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(239, 68, 68, 0.2);
+  }
+}
+
+/* Auth gradient background */
+.heal-auth-gradient {
+  background: var(--heal-bg-gradient);
+  transition: background 0.5s ease;
+}
+
+/* Glass card effect - version1 style: bg-white/5 border-white/10 */
+.heal-glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.heal-glass-card::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 160px;
+  height: 160px;
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 50%;
+  filter: blur(48px);
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+.heal-glass-card::after {
+  content: "";
+  position: absolute;
+  bottom: -120px;
+  left: -120px;
+  width: 200px;
+  height: 200px;
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.heal-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.heal-glass-card:hover::before {
+  background: rgba(16, 185, 129, 0.3);
+}
+
+/* Particle styling */
+.heal-particle {
+  position: fixed;
+  background: var(--heal-primary);
+  border-radius: 50%;
+  animation: heal-float-particle 20s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.heal-particle.small {
+  width: 5px;
+  height: 5px;
+  opacity: 0.3;
+}
+
+.heal-particle.medium {
+  width: 8px;
+  height: 8px;
+  opacity: 0.45;
+}
+
+.heal-particle.large {
+  width: 12px;
+  height: 12px;
+  opacity: 0.55;
+  box-shadow: 0 0 10px var(--heal-primary);
+}
+
+.heal-particle.tiny {
+  width: 3px;
+  height: 3px;
+  opacity: 0.2;
+}
+
+/* Float icon styling */
+.heal-float-icon {
+  position: absolute;
+  stroke: var(--heal-primary);
+  fill: none;
+  stroke-width: 1.5;
+  opacity: 0.4;
+  animation: heal-float-icon 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ECG line styling */
+.heal-ecg-line {
+  opacity: 1;
+  overflow: visible;
+  z-index: 2;
+}
+
+.heal-ecg-line svg {
+  width: 100%;
+  height: 100%;
+}
+
+.heal-ecg-line svg path {
+  stroke: var(--heal-primary);
+}
+
+/* DNA Helix styling */
+.heal-dna-helix {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+[data-theme="light"] .heal-dna-helix {
+  opacity: 0.4;
+}
+
+/* Primary button with shine effect - version1 style: from-emerald-500 to-emerald-400 */
+.heal-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to right, #10b981 0%, #34d399 100%);
+  border: none;
+  border-radius: 12px;
+  color: #000000;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+}
+
+.heal-btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(52, 211, 153, 0.5);
+}
+
+.heal-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.heal-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Input styling for auth forms - version1 style: bg-black/20 border-white/10 */
+.heal-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.heal-input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.heal-input::placeholder {
+  color: transparent;
+}
+
+.heal-input:focus {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+/* Autofill styles - override browser defaults */
+.heal-input:-webkit-autofill,
+.heal-input:-webkit-autofill:hover,
+.heal-input:-webkit-autofill:focus,
+.heal-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #0a3d2e inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 0 30px #0a3d2e inset !important;
+  caret-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Select dropdown options styling - Dark mode green theme */
+.heal-input option {
+  background-color: #064e3b;
+  color: #ffffff;
+  padding: 12px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.heal-input option:hover,
+.heal-input option:focus,
+.heal-input option:checked {
+  background-color: #047857 !important;
+  color: #34d399;
+}
+
+.heal-input option:disabled {
+  background-color: #053d2e;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Floating label styles - default state (centered in input) */
+.heal-floating-label {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  z-index: 2;
+  padding: 0;
+}
+
+/* Floating label - active state (on the border line) */
+.heal-input:focus + .heal-floating-label,
+.heal-input.has-value + .heal-floating-label,
+.heal-input:-webkit-autofill + .heal-floating-label {
+  top: 0;
+  left: 40px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 500;
+  color: #34d399;
+  letter-spacing: 0.3px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 45%,
+    rgba(10, 36, 22, 0.95) 45%,
+    rgba(10, 36, 22, 0.95) 100%
+  );
+  padding: 0 8px;
+}
+
+/* Light mode floating label */
+[data-theme="light"] .heal-floating-label {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .heal-input:focus + .heal-floating-label,
+[data-theme="light"] .heal-input.has-value + .heal-floating-label,
+[data-theme="light"] .heal-input:-webkit-autofill + .heal-floating-label {
+  color: #0f9d7a;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 45%,
+    rgba(240, 253, 244, 0.95) 45%,
+    rgba(240, 253, 244, 0.95) 100%
+  );
+}
+
+/* Light mode autofill */
+[data-theme="light"] .heal-input:-webkit-autofill,
+[data-theme="light"] .heal-input:-webkit-autofill:hover,
+[data-theme="light"] .heal-input:-webkit-autofill:focus,
+[data-theme="light"] .heal-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #e6f7ef inset !important;
+  -webkit-text-fill-color: #064e3b !important;
+  box-shadow: 0 0 0 30px #e6f7ef inset !important;
+}
+
+/* Light mode select dropdown options */
+[data-theme="light"] .heal-input option {
+  background-color: #f0fdf4;
+  color: #064e3b;
+}
+
+[data-theme="light"] .heal-input option:hover,
+[data-theme="light"] .heal-input option:focus,
+[data-theme="light"] .heal-input option:checked {
+  background: linear-gradient(135deg, rgba(15, 157, 122, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+  color: #0f9d7a;
+}
+
+[data-theme="light"] .heal-input option:disabled {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   RESPONSIVE STYLES FOR AUTH FORMS
+   ============================================ */
+
+/* Mobile-first responsive adjustments */
+@media (max-width: 480px) {
+  .heal-glass-card {
+    border-radius: 20px;
+    margin: 8px;
+  }
+
+  .heal-input {
+    padding: 14px 14px 14px 42px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-radius: 10px;
+  }
+
+  .heal-floating-label {
+    left: 42px;
+    font-size: 14px;
+  }
+
+  .heal-input:focus + .heal-floating-label,
+  .heal-input.has-value + .heal-floating-label,
+  .heal-input:-webkit-autofill + .heal-floating-label {
+    left: 36px;
+    font-size: 11px;
+  }
+
+  .heal-btn-primary,
+  .heal-btn-google {
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+}
+
+/* Small tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .heal-glass-card {
+    border-radius: 22px;
+  }
+
+  .heal-input {
+    padding: 16px 16px 16px 44px;
+    font-size: 15px;
+  }
+
+  .heal-floating-label {
+    left: 44px;
+  }
+
+  .heal-input:focus + .heal-floating-label,
+  .heal-input.has-value + .heal-floating-label,
+  .heal-input:-webkit-autofill + .heal-floating-label {
+    left: 38px;
+  }
+
+  .heal-btn-primary,
+  .heal-btn-google {
+    padding: 13px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .heal-input {
+    min-height: 50px;
+  }
+
+  .heal-btn-primary,
+  .heal-btn-google {
+    min-height: 48px;
+  }
+
+  /* Larger touch targets */
+  .heal-checkbox-custom {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Google button styling - version1 style: bg-white/5 border-white/10 */
+.heal-btn-google {
+  width: 100%;
+  padding: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.heal-btn-google:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Facebook button styling */
+.heal-btn-facebook {
+  width: 100%;
+  padding: 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #1877f2;
+  border: 1px solid #1877f2;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.heal-btn-facebook:hover {
+  background: #166fe5;
+  border-color: #166fe5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+}
+
+.heal-btn-facebook:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* OAuth buttons container */
+.heal-oauth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Custom checkbox - version1 style: border-gray-500 bg-black/20 */
+.heal-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #6b7280;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.heal-checkbox:hover {
+  border-color: #34d399;
+}
+
+.heal-checkbox.checked {
+  background: #34d399;
+  border-color: #34d399;
+}
+
+/* Theme toggle button */
+.heal-theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--heal-surface);
+  border: 1px solid var(--heal-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+}
+
+.heal-theme-toggle:hover {
+  background: var(--heal-surface-hover);
+  border-color: var(--heal-primary);
+  transform: scale(1.05);
+}
+
+.heal-theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--heal-text-primary);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Divider - version1 style: border-white/10 */
+.heal-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+
+.heal-divider::before,
+.heal-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.heal-divider span {
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0 16px;
+  background: #0b2416;
+  border-radius: 9999px;
+}
+
+/* Reduced Motion Support - Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

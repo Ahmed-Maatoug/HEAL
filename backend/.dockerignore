@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+bin/
+tmp/
+seeder
+tests/
+*.md
+docker-compose.yml

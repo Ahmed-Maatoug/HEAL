@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Learn about HEAL's mission to transform medical education. Meet our team of medical professionals and educators.">
+  <meta name="keywords" content="medical education, about HEAL, medical learning team, healthcare education">
+  <meta name="author" content="HEAL">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/heal_logo.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/spectacular.css">
+  <link rel="stylesheet" href="css/mission-visual.css">
+
+  <title>About Us - HEAL | Our Mission to Transform Medical Education</title>
+</head>
+
+<body>
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Interactive Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Aurora Background -->
+  <div class="aurora-container">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="logo-icon-wrapper">
+          <div class="logo-icon">
+            <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="navbar-brain-logo">
+          </div>
+          <div class="logo-ring"></div>
+          <div class="logo-ring logo-ring-2"></div>
+        </div>
+        <span class="brand-text">HEAL</span>
+      </a>
+
+      <div class="navbar-menu" id="navbarMenu">
+        <ul class="navbar-links">
+          <li><a href="index.html" class="nav-link-animated">Home</a></li>
+          <li><a href="features.html" class="nav-link-animated">Features</a></li>
+          <li><a href="pricing.html" class="nav-link-animated">Pricing</a></li>
+          <li><a href="about.html" class="active nav-link-animated">About</a></li>
+          <li><a href="contact.html" class="nav-link-animated">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-glow magnetic-btn">
+            <span class="btn-text">Get Started</span>
+            <span class="btn-shine"></span>
+          </a>
+        </div>
+      </div>
+
+      <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- About Hero -->
+  <section class="about-hero" style="position: relative; overflow: hidden;">
+    <!-- 3D DNA Double Helix Animation -->
+    <div class="dna-helix-3d" style="left: 3%; right: auto;">
+      <div class="dna-helix-wrapper">
+        <div class="dna-strand-left"></div>
+        <div class="dna-strand-right"></div>
+        <div class="dna-rungs">
+          <div class="dna-rung" style="--i: 0"></div>
+          <div class="dna-rung" style="--i: 1"></div>
+          <div class="dna-rung" style="--i: 2"></div>
+          <div class="dna-rung" style="--i: 3"></div>
+          <div class="dna-rung" style="--i: 4"></div>
+          <div class="dna-rung" style="--i: 5"></div>
+          <div class="dna-rung" style="--i: 6"></div>
+          <div class="dna-rung" style="--i: 7"></div>
+          <div class="dna-rung" style="--i: 8"></div>
+          <div class="dna-rung" style="--i: 9"></div>
+          <div class="dna-rung" style="--i: 10"></div>
+          <div class="dna-rung" style="--i: 11"></div>
+          <div class="dna-rung" style="--i: 12"></div>
+          <div class="dna-rung" style="--i: 13"></div>
+          <div class="dna-rung" style="--i: 14"></div>
+          <div class="dna-rung" style="--i: 15"></div>
+          <div class="dna-rung" style="--i: 16"></div>
+          <div class="dna-rung" style="--i: 17"></div>
+          <div class="dna-rung" style="--i: 18"></div>
+          <div class="dna-rung" style="--i: 19"></div>
+        </div>
+        <div class="dna-particles">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <div class="hero-badge glass-card" style="margin: 0 auto 24px; display: inline-flex;">
+          <div class="badge-pulse"></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-text">Our Story</span>
+        </div>
+        <h1>Transforming <span class="text-gradient-animated">Medical Education</span></h1>
+        <p style="max-width: 700px; margin: 24px auto 0; font-size: 1.125rem; color: var(--color-text-secondary);">
+          We believe every medical student deserves access to the best learning tools. Our mission is to make medical
+          education more effective, accessible, and enjoyable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="features-detailed" data-animate="fade-in-up">
+        <div class="feature-image-wrapper">
+          <div class="mission-visual-premium">
+            <div class="mission-visual-bg"></div>
+            <div class="mission-data-stream"></div>
+            <div class="mission-hud-overlay">
+              <div class="hud-ring-outer"></div>
+              <div class="hud-ring-inner"></div>
+              <div class="hud-scanner"></div>
+              <div class="hud-corner corner-tl"></div>
+              <div class="hud-corner corner-tr"></div>
+              <div class="hud-corner corner-bl"></div>
+              <div class="hud-corner corner-br"></div>
+            </div>
+            <img src="assets/images/brain_logo_with_background.svg" alt="HEAL Logo" class="mission-logo-large">
+            <div class="mission-text-overlay">
+              <div class="mission-brand-text">HEAL</div>
+              <div class="mission-est-text">Established 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3>Our <span class="text-gradient">Mission</span></h3>
+          <p style="margin-bottom: 20px; color: var(--color-text-secondary);">Medical education is incredibly demanding.
+            Students face an overwhelming amount of information, high-stakes exams, and the pressure of becoming
+            healthcare providers. We started HEAL because we experienced these challenges firsthand.</p>
+          <p style="margin-bottom: 20px; color: var(--color-text-secondary);">Our founders, a team of physicians,
+            educators, and technologists, came together with a shared vision: to create a learning platform that
+            actually works. Not just another app, but a comprehensive system built on cognitive science and powered by
+            cutting-edge AI.</p>
+          <p style="color: var(--color-text-secondary);">Today, HEAL helps over 50,000 medical students worldwide study
+            smarter, retain more, and achieve their dreams of becoming exceptional healthcare professionals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="features section" style="background: var(--color-bg-tertiary);">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <h2>Our <span class="text-gradient">Values</span></h2>
+        <p>The principles that guide everything we do at HEAL.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card feature-card" data-animate="fade-in-up">
+          <div class="card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+          <h3 class="card-title">Evidence-Based</h3>
+          <p class="card-description">Every feature is built on proven cognitive science principles. We don't guess - we
+            use research to maximize learning effectiveness.</p>
+        </div>
+
+        <div class="card feature-card" data-animate="fade-in-up" style="animation-delay: 0.1s;">
+          <div class="card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3 class="card-title">Student-First</h3>
+          <p class="card-description">Our users aren't customers - they're the future of healthcare. Every decision we
+            make puts their success first.</p>
+        </div>
+
+        <div class="card feature-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+          <div class="card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3 class="card-title">Privacy-Focused</h3>
+          <p class="card-description">Your data is yours. We never sell personal information and maintain the highest
+            security standards.</p>
+        </div>
+
+        <div class="card feature-card" data-animate="fade-in-up" style="animation-delay: 0.3s;">
+          <div class="card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <h3 class="card-title">Excellence</h3>
+          <p class="card-description">We hold ourselves to the same high standards that medical education demands. Good
+            enough isn't good enough.</p>
+        </div>
+
+        <div class="card feature-card" data-animate="fade-in-up" style="animation-delay: 0.4s;">
+          <div class="card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <h3 class="card-title">Accessibility</h3>
+          <p class="card-description">Great medical education should be available to everyone, regardless of location or
+            financial situation.</p>
+        </div>
+
+        <div class="card feature-card" data-animate="fade-in-up" style="animation-delay: 0.5s;">
+          <div class="card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <h3 class="card-title">Innovation</h3>
+          <p class="card-description">We continuously push the boundaries of educational technology to give our students
+            every possible advantage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-animate="fade-in-up">
+        <h2>HEAL by the <span class="text-gradient">Numbers</span></h2>
+        <p>The impact we've made in medical education worldwide.</p>
+      </div>
+
+      <div class="stats-grid" data-animate="fade-in-up">
+        <div class="stat-item card">
+          <div class="stat-value">50K+</div>
+          <div class="stat-label">Active Students</div>
+        </div>
+        <div class="stat-item card">
+          <div class="stat-value">25K+</div>
+          <div class="stat-label">Flashcards Created</div>
+        </div>
+        <div class="stat-item card">
+          <div class="stat-value">95%</div>
+          <div class="stat-label">Exam Pass Rate</div>
+        </div>
+        <div class="stat-item card">
+          <div class="stat-value">120+</div>
+          <div class="stat-label">Countries Reached</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- CTA Section -->
+  <section class="cta section">
+    <div class="container">
+      <div data-animate="fade-in-up">
+        <h2>Ready to Join Our Community?</h2>
+        <p>Start your journey with HEAL today and experience medical education reimagined.</p>
+        <div class="cta-buttons">
+          <a href="http://localhost:3000/login" class="btn btn-primary btn-lg btn-glow magnetic-btn">
+            Get Started
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="contact.html" class="btn btn-outline btn-lg magnetic-btn">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand footer-brand-link">
+            <div class="logo-icon-wrapper">
+              <div class="logo-icon footer-logo-icon">
+                <img src="assets/images/brain_logo_with_background.svg" alt="HEAL" class="footer-brain-logo">
+              </div>
+              <div class="logo-ring"></div>
+              <div class="logo-ring logo-ring-2"></div>
+            </div>
+            <span class="brand-text footer-brand-text">HEAL</span>
+          </a>
+          <p class="footer-tagline">The ultimate medical education platform for students who want to learn smarter, not
+            harder.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Flashcards</a></li>
+            <li><a href="#">Practice Exams</a></li>
+            <li><a href="#">AI Tutor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">API</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 HEAL. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="http://localhost:3000/privacy">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/spectacular.js"></script>
+</body>
+
+</html>

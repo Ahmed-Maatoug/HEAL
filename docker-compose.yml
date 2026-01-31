@@ -1,0 +1,207 @@
+services:
+  # ============================================
+  # DATABASE SERVICES
+  # ============================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: heal-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: heal
+      POSTGRES_PASSWORD: heal
+      POSTGRES_DB: healapp
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U heal -d healapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - heal-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: heal-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - heal-network
+
+  # ============================================
+  # BACKEND API SERVICE
+  # ============================================
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: heal-api
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: development
+      APP_PORT: "8080"
+      APP_SECRET: dev-secret-key-change-in-production
+
+      # JWT
+      JWT_ACCESS_SECRET: dev-access-secret-change-in-production
+      JWT_REFRESH_SECRET: dev-refresh-secret-change-in-production
+      JWT_ACCESS_EXPIRY: 15m
+      JWT_REFRESH_EXPIRY: 168h
+
+      # Database
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: heal
+      DB_PASSWORD: heal
+      DB_NAME: healapp
+      DB_SSL_MODE: disable
+
+      # Redis
+      REDIS_URL: redis://redis:6379
+
+      # URLs
+      FRONTEND_URL: http://localhost:3000
+      BACKEND_URL: http://localhost:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - heal-network
+    restart: unless-stopped
+
+  # ============================================
+  # FRONTEND SERVICE
+  # ============================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+        NEXT_PUBLIC_GRAPHQL_URL: http://localhost:8080/graphql
+        NEXT_PUBLIC_WS_URL: ws://localhost:8080/graphql
+        # Placeholder Supabase values (to be removed when migrating to custom backend)
+        NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-key-will-be-removed
+    container_name: heal-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+      NEXT_PUBLIC_GRAPHQL_URL: http://localhost:8080/graphql
+      NEXT_PUBLIC_WS_URL: ws://localhost:8080/graphql
+      # Placeholder Supabase values (to be removed when migrating to custom backend)
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-key-will-be-removed
+    depends_on:
+      - api
+    networks:
+      - heal-network
+    restart: unless-stopped
+
+  # ============================================
+  # ADMIN BACKEND SERVICE
+  # ============================================
+  admin-api:
+    build:
+      context: ./admin-backend
+      dockerfile: Dockerfile
+    container_name: heal-admin-api
+    ports:
+      - "8081:8081"
+    environment:
+      APP_ENV: development
+      APP_PORT: "8081"
+      APP_SECRET: dev-secret-key-change-in-production
+
+      # JWT - SAME secrets as main API for token compatibility
+      JWT_ACCESS_SECRET: dev-access-secret-change-in-production
+      JWT_REFRESH_SECRET: dev-refresh-secret-change-in-production
+      JWT_ACCESS_EXPIRY: 15m
+      JWT_REFRESH_EXPIRY: 168h
+
+      # Database - Direct connection to shared DB
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: heal
+      DB_PASSWORD: heal
+      DB_NAME: healapp
+      DB_SSL_MODE: disable
+
+      # Redis
+      REDIS_URL: redis://redis:6379
+
+      # Admin Frontend URL (for CORS)
+      ADMIN_FRONTEND_URL: http://localhost:3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - heal-network
+    restart: unless-stopped
+
+  # ============================================
+  # ADMIN FRONTEND SERVICE
+  # ============================================
+  admin-frontend:
+    build:
+      context: ./admin-frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_ADMIN_API_URL: http://localhost:8081
+    container_name: heal-admin-frontend
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_ADMIN_API_URL: http://localhost:8081
+    depends_on:
+      - admin-api
+    networks:
+      - heal-network
+    restart: unless-stopped
+
+  # ============================================
+  # MIGRATION SERVICE (on-demand)
+  # ============================================
+  migrate:
+    image: migrate/migrate:v4.17.0
+    container_name: heal-migrate
+    volumes:
+      - ./backend/migrations:/migrations
+    command: ["-path", "/migrations", "-database", "postgres://heal:heal@postgres:5432/healapp?sslmode=disable", "up"]
+    deploy:
+      restart_policy:
+        condition: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - heal-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  heal-network:
+    driver: bridge

@@ -1,0 +1,1472 @@
+# Type definitions for Heal EdTech Platform
+
+# ============================================
+# AUTHENTICATION TYPES
+# ============================================
+
+type AuthPayload {
+  accessToken: String!
+  refreshToken: String!
+  user: User!
+  expiresAt: DateTime!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  firstName: String!
+  lastName: String!
+  phoneNumber: String
+  faculty: String
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input ChangePasswordInput {
+  currentPassword: String!
+  newPassword: String!
+}
+
+input ResetPasswordInput {
+  token: String!
+  newPassword: String!
+}
+
+input SetPasswordInput {
+  newPassword: String!
+  confirmPassword: String!
+}
+
+input ResetAccountInput {
+  confirmationEmail: String!
+}
+
+# ============================================
+# SECURITY TYPES
+# ============================================
+
+type SecurityStatus {
+  hasPassword: Boolean!
+  hasSocialAccounts: Boolean!
+  socialProviders: [String!]!
+  twoFactorEnabled: Boolean!
+}
+
+type ResetAccountResult {
+  success: Boolean!
+  tablesCleared: [String!]!
+}
+
+type TOTPSetupResponse {
+  secret: String!
+  qrCodeUrl: String!
+}
+
+input EnableTwoFactorInput {
+  code: String!
+}
+
+input DisableTwoFactorInput {
+  code: String
+}
+
+# ============================================
+# USER TYPES
+# ============================================
+
+type User {
+  id: ID!
+  email: String!
+  firstName: String!
+  lastName: String!
+  phoneNumber: String
+  profilePictureUrl: String
+  role: UserRole!
+  status: UserStatus!
+  emailVerified: Boolean!
+  onboardingCompletedAt: DateTime
+  student: Student
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Student {
+  id: ID!
+  user: User!
+  university: University
+  yearOfStudy: String
+  classLevel: String
+  faculty: StudentFaculty
+  studentStatus: StudentStatusType
+  promotion: String
+  specialty: String
+  learningStreak: Int!
+  totalStudyTimeMinutes: Int!
+  subscription: UserSubscription
+  lastActivityAt: DateTime
+}
+
+# ============================================
+# STUDENT PROFILE ENUMS
+# ============================================
+
+enum StudentFaculty {
+  FM_TUNIS
+  FM_MONASTIR
+  FM_SOUSSE
+  FM_SFAX
+}
+
+enum StudentStatusType {
+  OTHER
+  RESIDENT
+  DOCTOR
+  EXTERN
+  GENERALIST
+  GAP_YEAR
+}
+
+# ============================================
+# ACCOUNT INFO TYPES
+# ============================================
+
+type ConnectedAccount {
+  provider: String!
+  email: String
+  connectedAt: DateTime!
+}
+
+type AccountInfo {
+  createdAt: DateTime!
+  lastLoginAt: DateTime
+  emailVerified: Boolean!
+  connectedAccounts: [ConnectedAccount!]!
+}
+
+type University {
+  id: ID!
+  name: String!
+  code: String!
+  city: String
+  country: String!
+}
+
+input UpdateProfileInput {
+  firstName: String
+  lastName: String
+  phoneNumber: String
+}
+
+input UpdateStudentProfileInput {
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  faculty: StudentFaculty
+  studentStatus: StudentStatusType
+  promotion: String
+  specialty: String
+}
+
+input OnboardingInput {
+  universityId: ID
+  yearOfStudy: String
+  classLevel: String
+}
+
+# ============================================
+# CONTENT TYPES
+# ============================================
+
+type Specialty {
+  id: ID!
+  code: String!
+  title: String!
+  description: String
+  thumbnailUrl: String
+  price: Float!
+  durationWeeks: Int!
+  level: String
+  targetAudience: String
+  status: ContentStatus!
+  modules: [Module!]!
+  moduleCount: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Module {
+  id: ID!
+  specialty: Specialty!
+  title: String!
+  description: String
+  sequence: Int!
+  estimatedHours: Float!
+  chapters: [Chapter!]!
+  chapterCount: Int!
+  progress: ModuleProgress
+  createdAt: DateTime!
+}
+
+type Chapter {
+  id: ID!
+  module: Module!
+  title: String!
+  description: String
+  sequence: Int!
+  estimatedHours: Float!
+  lessons: [Lesson!]!
+  lessonCount: Int!
+  progress: ChapterProgress
+  createdAt: DateTime!
+}
+
+type Lesson {
+  id: ID!
+  chapter: Chapter!
+  title: String!
+  description: String
+  sequence: Int!
+  mediaType: MediaType!
+  resourceUrl: String
+  durationMinutes: Int!
+  isMandatory: Boolean!
+  content: JSON
+  progress: LessonProgress
+  createdAt: DateTime!
+}
+
+type ModuleProgress {
+  completedLessons: Int!
+  totalLessons: Int!
+  percentage: Float!
+  lastAccessedAt: DateTime
+}
+
+type ChapterProgress {
+  completedLessons: Int!
+  totalLessons: Int!
+  percentage: Float!
+  lastAccessedAt: DateTime
+}
+
+type LessonProgress {
+  id: ID!
+  status: String!
+  timeSpentMinutes: Int!
+  lastAccessedAt: DateTime
+  completedAt: DateTime
+}
+
+# ============================================
+# EXAM TYPES
+# ============================================
+
+type Exam {
+  id: ID!
+  title: String!
+  description: String
+  specialty: Specialty
+  module: Module
+  examType: ExamType!
+  timeLimitMinutes: Int
+  maxScore: Int!
+  passingScore: Int!
+  questionCount: Int!
+  questions: [Question!]!
+  status: ContentStatus!
+  userAttempts: [ExamSubmission!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Question {
+  id: ID!
+  questionText: String!
+  questionType: QuestionType!
+  difficulty: Difficulty!
+  points: Int!
+  sequence: Int!
+  answers: [Answer!]!
+  relatedLesson: Lesson
+  userHistory: QuestionHistory
+  metadata: JSON
+  createdAt: DateTime!
+}
+
+type Answer {
+  id: ID!
+  answerText: String!
+  isCorrect: Boolean!
+  explanation: String
+  sequence: Int!
+}
+
+type ExamSession {
+  id: ID!
+  exam: Exam!
+  startedAt: DateTime!
+  timeRemaining: Int
+}
+
+type ExamSubmission {
+  id: ID!
+  exam: Exam!
+  student: Student!
+  attemptNumber: Int!
+  score: Float!
+  maxScore: Float!
+  passed: Boolean!
+  timeSpentSeconds: Int!
+  submissionAnswers: [SubmissionAnswer!]!
+  startedAt: DateTime!
+  completedAt: DateTime
+  createdAt: DateTime!
+}
+
+type SubmissionAnswer {
+  id: ID!
+  question: Question!
+  selectedAnswerIds: [ID!]!
+  isCorrect: Boolean!
+  pointsEarned: Float!
+  timeSpentSeconds: Int!
+}
+
+input ExamFilter {
+  examType: ExamType
+  specialtyId: ID
+  moduleId: ID
+  status: ContentStatus
+}
+
+input SubmitExamInput {
+  examId: ID!
+  sessionId: ID!
+  answers: [AnswerInput!]!
+  timeSpentSeconds: Int!
+}
+
+input AnswerInput {
+  questionId: ID!
+  selectedAnswerIds: [ID!]!
+  timeSpentSeconds: Int
+}
+
+type SpecialtyQuestionCount {
+  specialty: Specialty!
+  count: Int!
+}
+
+# ============================================
+# QBANK TYPES
+# ============================================
+
+type QBankStats {
+  total: Int!
+  unused: Int!
+  correct: Int!
+  incorrect: Int!
+  marked: Int!
+  omitted: Int!
+}
+
+type QuestionHistory {
+  id: ID!
+  question: Question!
+  isCorrect: Boolean
+  isMarked: Boolean!
+  isOmitted: Boolean!
+  attemptCount: Int!
+  lastAttemptAt: DateTime
+  userNote: String
+  createdAt: DateTime!
+}
+
+type QBankConnection {
+  edges: [QuestionEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type QuestionEdge {
+  node: Question!
+  cursor: String!
+}
+
+input QBankFilter {
+  status: [QuestionStatus!]
+  specialtyIds: [ID!]
+  moduleIds: [ID!]
+  difficulties: [Difficulty!]
+  examDay: ExamDay
+  searchQuery: String
+}
+
+input GenerateQBankTestInput {
+  numQuestions: Int!
+  filter: QBankFilter!
+  testMode: String!
+}
+
+# ============================================
+# CERTIFICATION SERIES TYPES
+# ============================================
+
+type CertificationDay {
+  id: ID!
+  name: String!
+  nameFr: String!
+  description: String
+  sequence: Int!
+  specialties: [CertificationSpecialty!]!
+  createdAt: DateTime!
+}
+
+type CertificationSpecialty {
+  id: ID!
+  day: CertificationDay!
+  name: String!
+  slug: String!
+  description: String
+  iconUrl: String
+  sequence: Int!
+  isActive: Boolean!
+  series: [CertificationSeries!]!
+  seriesCount: Int!
+  progress: Float
+  createdAt: DateTime!
+}
+
+type CertificationSeries {
+  id: ID!
+  certificationSpecialty: CertificationSpecialty!
+  exam: Exam!
+  name: String!
+  slug: String!
+  description: String
+  estimatedTimeMinutes: Int
+  difficulty: Difficulty
+  questionCount: Int!
+  sequence: Int!
+  isActive: Boolean!
+  progress: SeriesProgress
+  createdAt: DateTime!
+}
+
+type SeriesProgress {
+  completed: Boolean!
+  score: Float
+  attemptCount: Int!
+  lastAttemptAt: DateTime
+  completionPercentage: Float!
+  correctAnswers: Int!
+  totalQuestions: Int!
+  bestScore: Float
+}
+
+type CertificationProgress {
+  certification: CertificationSpecialty!
+  completedSeries: Int!
+  totalSeries: Int!
+  percentage: Float!
+}
+
+# ============================================
+# FLASHCARD TYPES
+# ============================================
+
+type FlashcardDeck {
+  id: ID!
+  title: String!
+  description: String
+  owner: Student
+  specialty: Specialty
+  module: Module
+  difficulty: Difficulty!
+  isPublic: Boolean!
+  cardCount: Int!
+  cards: [Flashcard!]!
+  masteredCount: Int!
+  dueCount: Int!
+  newCount: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Flashcard {
+  id: ID!
+  deck: FlashcardDeck!
+  frontContent: String!
+  backContent: String!
+  hint: String
+  sequence: Int!
+  easeFactor: Float!
+  intervalDays: Int!
+  repetitions: Int!
+  nextReviewAt: DateTime
+  reviewCount: Int!
+  correctCount: Int!
+  isMastered: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type StudySession {
+  deck: FlashcardDeck!
+  dueCards: [Flashcard!]!
+  totalDue: Int!
+  studied: Int!
+  remaining: Int!
+}
+
+type FlashcardSettings {
+  userId: ID!
+  againIntervalMinutes: Int!
+  hardIntervalMinutes: Int!
+  gotItIntervalMinutes: Int!
+  enableAdaptiveIntervals: Boolean!
+  masteryThreshold: Int!
+  updatedAt: DateTime!
+}
+
+input CreateDeckInput {
+  title: String!
+  description: String
+  specialtyId: ID
+  moduleId: ID
+  difficulty: Difficulty
+  isPublic: Boolean
+}
+
+input UpdateDeckInput {
+  title: String
+  description: String
+  specialtyId: ID
+  moduleId: ID
+  difficulty: Difficulty
+  isPublic: Boolean
+}
+
+input CreateCardInput {
+  deckId: ID!
+  frontContent: String!
+  backContent: String!
+  hint: String
+}
+
+input UpdateCardInput {
+  frontContent: String
+  backContent: String
+  hint: String
+}
+
+input FlashcardSettingsInput {
+  againIntervalMinutes: Int
+  hardIntervalMinutes: Int
+  gotItIntervalMinutes: Int
+  enableAdaptiveIntervals: Boolean
+  masteryThreshold: Int
+}
+
+# ============================================
+# NOTE TYPES
+# ============================================
+
+type Note {
+  id: ID!
+  owner: Student!
+  title: String!
+  content: String!
+  color: String!
+  tags: [String!]!
+  isPinned: Boolean!
+  isFavorite: Boolean!
+  specialty: Specialty
+  module: Module
+  chapter: Chapter
+  lesson: Lesson
+  sourceReference: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type NoteStats {
+  totalNotes: Int!
+  pinnedCount: Int!
+  favoriteCount: Int!
+  tagCounts: [TagCount!]!
+}
+
+type TagCount {
+  tag: String!
+  count: Int!
+}
+
+type NoteConnection {
+  edges: [NoteEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type NoteEdge {
+  node: Note!
+  cursor: String!
+}
+
+input NoteFilter {
+  tags: [String!]
+  isPinned: Boolean
+  isFavorite: Boolean
+  specialtyId: ID
+  moduleId: ID
+  searchQuery: String
+}
+
+input CreateNoteInput {
+  title: String!
+  content: String!
+  color: String
+  tags: [String!]
+  specialtyId: ID
+  moduleId: ID
+  chapterId: ID
+  lessonId: ID
+  sourceReference: String
+}
+
+input UpdateNoteInput {
+  title: String
+  content: String
+  color: String
+  tags: [String!]
+  specialtyId: ID
+  moduleId: ID
+  chapterId: ID
+  lessonId: ID
+  sourceReference: String
+}
+
+# ============================================
+# DASHBOARD & ANALYTICS TYPES
+# ============================================
+
+type DashboardStats {
+  coursesInProgress: Int!
+  coursesCompleted: Int!
+  questionsAnswered: Int!
+  questionsCorrect: Int!
+  averageScore: Float!
+  averageTimePerQuestion: Int!
+  learningStreak: Int!
+  totalStudyTimeMinutes: Int!
+  weakTopics: [WeakTopic!]!
+}
+
+type WeakTopic {
+  specialty: Specialty!
+  topic: String!
+  correctRate: Float!
+  questionCount: Int!
+}
+
+type RecentCourse {
+  course: Module!
+  progress: Float!
+  lastAccessedAt: DateTime!
+}
+
+type RecentActivity {
+  id: ID!
+  activityType: ActivityType!
+  title: String!
+  description: String
+  metadata: JSON
+  createdAt: DateTime!
+}
+
+type AnalyticsCategory {
+  id: ID!
+  name: String!
+  icon: String
+}
+
+type QuickStats {
+  totalQuestions: Int!
+  correctAnswers: Int!
+  averageScore: Float!
+  studyTimeMinutes: Int!
+  streakDays: Int!
+}
+
+type SpecialtyPerformance {
+  specialty: Specialty!
+  questionsAttempted: Int!
+  correctAnswers: Int!
+  averageScore: Float!
+  trend: Float!
+}
+
+type SystemPerformance {
+  system: String!
+  questionsAttempted: Int!
+  correctAnswers: Int!
+  averageScore: Float!
+}
+
+type ProgressTrend {
+  date: DateTime!
+  questionsAnswered: Int!
+  correctRate: Float!
+  studyTimeMinutes: Int!
+}
+
+# ============================================
+# STUDY PLANNER TYPES
+# ============================================
+
+type StudyPlan {
+  id: ID!
+  student: Student!
+  name: String!
+  examDate: DateTime
+  daysRemaining: Int
+  tasks: [StudyTask!]!
+  completedTasks: Int!
+  totalTasks: Int!
+  progress: Float!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type StudyTask {
+  id: ID!
+  plan: StudyPlan!
+  title: String!
+  taskType: TaskType!
+  linkedModule: Module
+  linkedDeck: FlashcardDeck
+  linkedExam: Exam
+  dueDate: DateTime
+  timeEstimateMinutes: Int
+  completed: Boolean!
+  completedAt: DateTime
+  createdAt: DateTime!
+}
+
+input CreateStudyPlanInput {
+  name: String!
+  examDate: DateTime
+}
+
+input UpdateStudyPlanInput {
+  name: String
+  examDate: DateTime
+}
+
+input CreateStudyTaskInput {
+  planId: ID!
+  title: String!
+  taskType: TaskType!
+  linkedModuleId: ID
+  linkedDeckId: ID
+  linkedExamId: ID
+  dueDate: DateTime
+  timeEstimateMinutes: Int
+}
+
+input UpdateStudyTaskInput {
+  title: String
+  taskType: TaskType
+  linkedModuleId: ID
+  linkedDeckId: ID
+  linkedExamId: ID
+  dueDate: DateTime
+  timeEstimateMinutes: Int
+}
+
+# ============================================
+# SUBSCRIPTION & PAYMENT TYPES
+# ============================================
+
+type SubscriptionPlan {
+  id: ID!
+  code: String!
+  name: String!
+  description: String
+  priceTND: Float!
+  durationDays: Int!
+  features: [String!]!
+  isActive: Boolean!
+  createdAt: DateTime!
+}
+
+type UserSubscription {
+  id: ID!
+  student: Student!
+  plan: SubscriptionPlan!
+  status: SubscriptionStatus!
+  startedAt: DateTime!
+  expiresAt: DateTime!
+  autoRenew: Boolean!
+  daysRemaining: Int!
+  createdAt: DateTime!
+}
+
+type Payment {
+  id: ID!
+  student: Student!
+  subscription: UserSubscription
+  gateway: PaymentGateway!
+  gatewayTransactionId: String
+  amountTND: Float!
+  status: PaymentStatus!
+  createdAt: DateTime!
+  completedAt: DateTime
+}
+
+type Coupon {
+  id: ID!
+  code: String!
+  discountType: DiscountType!
+  discountValue: Float!
+  isValid: Boolean!
+  expiresAt: DateTime
+}
+
+type PaymentInitiation {
+  paymentId: ID!
+  redirectUrl: String!
+  gatewayTransactionId: String!
+}
+
+input InitiatePaymentInput {
+  planId: ID!
+  gateway: PaymentGateway!
+  couponCode: String
+}
+
+# ============================================
+# NOTIFICATION TYPES
+# ============================================
+
+type Notification {
+  id: ID!
+  title: String!
+  message: String!
+  type: NotificationType!
+  isRead: Boolean!
+  priority: Priority!
+  actionUrl: String
+  metadata: JSON
+  sentAt: DateTime!
+}
+
+# User's notification delivery preferences
+type NotificationPreferences {
+  userId: ID!
+
+  # Master channel switches
+  emailEnabled: Boolean!
+  pushEnabled: Boolean!
+  inAppEnabled: Boolean!
+
+  # Security notifications
+  securityEmail: Boolean!
+  securityPush: Boolean!
+  securityInApp: Boolean!
+
+  # Achievement notifications
+  achievementsEmail: Boolean!
+  achievementsPush: Boolean!
+  achievementsInApp: Boolean!
+
+  # Progress notifications
+  progressEmail: Boolean!
+  progressPush: Boolean!
+  progressInApp: Boolean!
+
+  # Reminder notifications
+  remindersEmail: Boolean!
+  remindersPush: Boolean!
+  remindersInApp: Boolean!
+
+  # Content notifications
+  contentEmail: Boolean!
+  contentPush: Boolean!
+  contentInApp: Boolean!
+
+  # Billing notifications
+  billingEmail: Boolean!
+  billingPush: Boolean!
+  billingInApp: Boolean!
+
+  # Social notifications
+  socialEmail: Boolean!
+  socialPush: Boolean!
+  socialInApp: Boolean!
+
+  # Marketing notifications
+  marketingEmail: Boolean!
+  marketingPush: Boolean!
+  marketingInApp: Boolean!
+
+  # Quiet hours
+  quietHoursEnabled: Boolean!
+  quietHoursStart: String!
+  quietHoursEnd: String!
+
+  # Digest preferences
+  dailyDigestEnabled: Boolean!
+  weeklyDigestEnabled: Boolean!
+  digestDay: Int!
+  digestTime: String!
+
+  updatedAt: DateTime!
+}
+
+input NotificationPreferencesInput {
+  # Master channel switches
+  emailEnabled: Boolean
+  pushEnabled: Boolean
+  inAppEnabled: Boolean
+
+  # Security notifications
+  securityEmail: Boolean
+  securityPush: Boolean
+  securityInApp: Boolean
+
+  # Achievement notifications
+  achievementsEmail: Boolean
+  achievementsPush: Boolean
+  achievementsInApp: Boolean
+
+  # Progress notifications
+  progressEmail: Boolean
+  progressPush: Boolean
+  progressInApp: Boolean
+
+  # Reminder notifications
+  remindersEmail: Boolean
+  remindersPush: Boolean
+  remindersInApp: Boolean
+
+  # Content notifications
+  contentEmail: Boolean
+  contentPush: Boolean
+  contentInApp: Boolean
+
+  # Billing notifications
+  billingEmail: Boolean
+  billingPush: Boolean
+  billingInApp: Boolean
+
+  # Social notifications
+  socialEmail: Boolean
+  socialPush: Boolean
+  socialInApp: Boolean
+
+  # Marketing notifications
+  marketingEmail: Boolean
+  marketingPush: Boolean
+  marketingInApp: Boolean
+
+  # Quiet hours
+  quietHoursEnabled: Boolean
+  quietHoursStart: String
+  quietHoursEnd: String
+
+  # Digest preferences
+  dailyDigestEnabled: Boolean
+  weeklyDigestEnabled: Boolean
+  digestDay: Int
+  digestTime: String
+}
+
+# ============================================
+# PAGINATION TYPES
+# ============================================
+
+input PaginationInput {
+  first: Int
+  after: String
+  last: Int
+  before: String
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+# ============================================
+# HIGHLIGHT TYPES
+# ============================================
+
+enum HighlightColor {
+  YELLOW
+  GREEN
+  CYAN
+  PINK
+  ORANGE
+}
+
+type Highlight {
+  id: ID!
+  user: User!
+  certificationSlug: String!
+  objectiveSlug: String!
+  courseId: String
+  sectionId: String!
+  text: String!
+  startOffset: Int!
+  endOffset: Int!
+  color: HighlightColor!
+  note: String
+  annotations: [HighlightAnnotation!]!
+  flashcards: [HighlightFlashcard!]!
+  notebookEntries: [HighlightNotebookEntry!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type HighlightAnnotation {
+  id: ID!
+  highlightId: ID!
+  content: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type HighlightFlashcard {
+  id: ID!
+  highlightId: ID!
+  front: String!
+  back: String!
+  createdAt: DateTime!
+}
+
+type HighlightNotebookEntry {
+  id: ID!
+  highlightId: ID!
+  content: String!
+  createdAt: DateTime!
+}
+
+input CreateHighlightInput {
+  certificationSlug: String!
+  objectiveSlug: String!
+  courseId: String
+  sectionId: String!
+  text: String!
+  startOffset: Int!
+  endOffset: Int!
+  color: HighlightColor!
+  note: String
+}
+
+input UpdateHighlightInput {
+  color: HighlightColor
+  note: String
+}
+
+input HighlightFilter {
+  certificationSlug: String
+  objectiveSlug: String
+  sectionId: String
+  color: HighlightColor
+}
+
+# ============================================
+# QCM PROGRESS TRACKING TYPES
+# ============================================
+
+type QCMProgressData {
+  totalQuestions: Int!
+  correctAnswers: Int!
+  incorrectAnswers: Int!
+  completionPercentage: Float!
+  bestScore: Float
+  latestScore: Float
+  attemptCount: Int!
+  isCompleted: Boolean!
+  firstCompletedAt: DateTime
+  lastAttemptAt: DateTime
+}
+
+type CertificationSeriesProgressItem {
+  seriesId: ID!
+  progress: QCMProgressData
+}
+
+type ObjectiveProgressItem {
+  faculty: String!
+  year: String!
+  progress: QCMProgressData
+}
+
+type ExamProgressItem {
+  faculty: String!
+  year: String!
+  progress: QCMProgressData
+}
+
+type SpecialtyOverallProgress {
+  completedSeries: Int!
+  totalSeries: Int!
+  overallPercentage: Float!
+}
+
+input FacultyYearInput {
+  faculty: String!
+  year: String!
+}
+
+# ============================================
+# QCM SESSION TYPES
+# ============================================
+
+type QCMSession {
+  sessionId: ID!
+  studentId: ID!
+  examType: QCMProgressType!
+  examId: ID
+  seriesId: ID
+  moduleId: ID
+  faculty: String
+  year: String
+  examDay: String
+  mode: QCMSessionMode!
+  status: QCMSessionStatus!
+  timeLimitMinutes: Int
+  elapsedSeconds: Int!
+  currentQuestionIndex: Int!
+  totalQuestions: Int!
+  answers: JSON!
+  bookmarks: JSON!
+  notes: JSON!
+  startedAt: DateTime!
+  completedAt: DateTime
+  lastUpdatedAt: DateTime!
+}
+
+type QCMSessionUpdateResponse {
+  sessionId: ID!
+  lastUpdatedAt: DateTime!
+}
+
+type QCMSessionCompletionResult {
+  sessionId: ID!
+  score: Float!
+  maxScore: Float!
+  passed: Boolean!
+  correctCount: Int!
+  totalCount: Int!
+  bestScore: Float
+  attemptNumber: Int!
+}
+
+type QCMSessionSummary {
+  sessionId: ID!
+  mode: QCMSessionMode!
+  elapsedSeconds: Int!
+  currentQuestionIndex: Int!
+  totalQuestions: Int!
+  lastUpdatedAt: String!
+}
+
+input GetQCMSessionInput {
+  examType: QCMProgressType!
+  examId: ID
+  seriesId: ID
+  moduleId: ID
+  faculty: String
+  year: String
+  examDay: String
+}
+
+input CreateQCMSessionInput {
+  examType: QCMProgressType!
+  examId: ID
+  seriesId: ID
+  moduleId: ID
+  faculty: String
+  year: String
+  examDay: String
+  mode: QCMSessionMode!
+  timeLimitMinutes: Int
+  totalQuestions: Int!
+}
+
+input UpdateQCMSessionInput {
+  currentQuestionIndex: Int
+  elapsedSeconds: Int
+  answers: JSON
+  bookmarks: JSON
+  notes: JSON
+}
+
+input SwitchQCMSessionModeInput {
+  examType: QCMProgressType!
+  examId: ID
+  seriesId: ID
+  moduleId: ID
+  faculty: String
+  year: String
+  examDay: String
+  oldMode: QCMSessionMode!
+  newMode: QCMSessionMode!
+  totalQuestions: Int!
+  timeLimitMinutes: Int
+}
+
+# ============================================
+# Course Progress Types
+# ============================================
+
+type CourseProgress {
+  id: Int!
+  studentId: Int!
+  courseId: Int!
+  completedLessons: [Int!]!
+  totalLessons: Int!
+  completionPercentage: Float!
+  isCompleted: Boolean!
+  firstCompletedAt: DateTime
+  lastUpdatedAt: DateTime!
+  createdAt: DateTime!
+}
+
+# ============================================
+# HEALER AI TYPES
+# ============================================
+
+type HealerSession {
+  id: ID!
+  studentId: Int!
+  title: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  isArchived: Boolean!
+  messages: [HealerMessage!]
+}
+
+type HealerMessage {
+  id: ID!
+  sessionId: ID!
+  role: String!
+  content: String!
+  pageContext: HealerPageContext
+  tokensUsed: Int!
+  createdAt: DateTime!
+}
+
+type HealerPageContext {
+  pageType: String!
+  pageTitle: String!
+  courseId: Int
+  courseName: String
+  specialtyId: Int
+  specialtyName: String
+  qcmId: Int
+  qcmTitle: String
+  lessonId: Int
+  lessonTitle: String
+  chapterName: String
+  questionText: String
+  questionId: Int
+}
+
+type HealerQuickAction {
+  id: ID!
+  label: String!
+  icon: String!
+}
+
+type HealerChatResponse {
+  response: String!
+  sessionId: ID!
+  messageId: ID!
+  tokensUsed: Int!
+  suggestions: [String!]
+}
+
+type HealerActiveSessionResponse {
+  session: HealerSession
+  messages: [HealerMessage!]
+}
+
+input HealerPageContextInput {
+  pageType: String!
+  pageTitle: String!
+  courseId: Int
+  courseName: String
+  specialtyId: Int
+  specialtyName: String
+  qcmId: Int
+  qcmTitle: String
+  lessonId: Int
+  lessonTitle: String
+  chapterName: String
+  questionText: String
+  questionId: Int
+}
+
+input HealerChatInput {
+  message: String!
+  context: HealerPageContextInput
+}
+
+# ============================================
+# GAMIFICATION TYPES
+# ============================================
+
+type LeaderboardEntry {
+  userId: ID!
+  displayName: String!
+  avatarUrl: String
+  faculty: String
+  totalStars: Int!
+  rank: Int
+  isCurrentUser: Boolean!
+  badges: [String!]!
+}
+
+type LeaderboardResponse {
+  entries: [LeaderboardEntry!]!
+  totalCount: Int!
+  currentUserEntry: LeaderboardEntry
+  scope: String!
+  faculty: String
+}
+
+type UserRankInfo {
+  totalStars: Int!
+  facultyMonthlyRank: Int
+  facultyAllTimeRank: Int
+  nationalMonthlyRank: Int
+  nationalAllTimeRank: Int
+  monthlyStars: Int!
+  faculty: String!
+  badges: [UserBadge!]!
+  privacyMode: Boolean!
+}
+
+type UserBadge {
+  id: ID!
+  badgeType: BadgeType!
+  periodStart: DateTime!
+  rankPosition: Int!
+  starsEarned: Int!
+  awardedAt: DateTime!
+}
+
+type StarTransaction {
+  id: ID!
+  amount: Int!
+  sourceType: String!
+  sourceName: String
+  createdAt: DateTime!
+}
+
+type StarAwardEvent {
+  userId: ID!
+  amount: Int!
+  newTotal: Int!
+  sourceType: String!
+  sourceName: String
+  animate: Boolean!
+}
+
+# ============================================
+# MIND MAP TYPES
+# ============================================
+
+enum MindMapOwnerType {
+  ADMIN
+  USER
+}
+
+type MindMap {
+  id: ID!
+  dayNumber: Int!
+  certificationSlug: String!
+  objectiveSlug: String!
+  title: String!
+  titleFr: String
+  description: String
+  templateData: JSON!
+  ownerType: MindMapOwnerType!
+  ownerId: ID
+  isActive: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+
+  # Computed fields
+  isFavorite: Boolean!
+  userOverlay: UserMindMapOverlay
+}
+
+type UserMindMapOverlay {
+  id: ID!
+  mindMapId: ID!
+  overlayData: JSON
+  nodePositions: JSON
+  customNotes: JSON
+  lastEditedAt: DateTime!
+  createdAt: DateTime!
+}
+
+type MindMapFavorite {
+  id: ID!
+  mindMap: MindMap!
+  createdAt: DateTime!
+}
+
+# Constellation navigation types
+type ConstellationDay {
+  id: Int!
+  label: String!
+  certifications: [ConstellationCertification!]!
+}
+
+type ConstellationCertification {
+  slug: String!
+  name: String!
+  color: String!
+  objectives: [ConstellationObjective!]!
+}
+
+type ConstellationObjective {
+  slug: String!
+  name: String!
+  hasMindMap: Boolean!
+  mindMapId: ID
+}
+
+# Mind Map input types
+input GetMindMapByObjectiveInput {
+  dayNumber: Int!
+  certificationSlug: String!
+  objectiveSlug: String!
+}
+
+input SaveMindMapOverlayInput {
+  mindMapId: ID!
+  overlayData: JSON
+  nodePositions: JSON
+  customNotes: JSON
+}
+
+input CreateMindMapInput {
+  dayNumber: Int!
+  certificationSlug: String!
+  objectiveSlug: String!
+  title: String!
+  titleFr: String
+  templateData: JSON!
+}
